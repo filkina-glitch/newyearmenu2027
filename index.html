@@ -1,0 +1,3938 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Праздничное меню</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background-color:#0B3D2E;background-image:radial-gradient(circle at 20% 10%,rgba(212,175,55,0.15) 0%,transparent 40%),radial-gradient(circle at 80% 90%,rgba(196,30,58,0.15) 0%,transparent 40%),linear-gradient(180deg,#0B3D2E 0%,#14503A 50%,#0B3D2E 100%);background-attachment:fixed;min-height:100vh;margin:0;padding:16px;color:#F8F4E8}
+.container{max-width:1200px;margin:0 auto}
+.app-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.app-header h1{font-size:2rem;margin:0;background:linear-gradient(135deg,#FFD700 0%,#D4AF37 40%,#FFE97F 70%,#D4AF37 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+.app-header h1::before{content:"🎄 ";-webkit-text-fill-color:initial}
+.app-header h1::after{content:" 🎁";-webkit-text-fill-color:initial}
+.btn{background:linear-gradient(135deg,#C41E3A,#8B1528);color:#FFF5E6;border:2px solid #D4AF37;padding:10px 20px;border-radius:40px;font-weight:700;cursor:pointer;font-size:1rem;box-shadow:0 3px 12px rgba(196,30,58,0.4);text-decoration:none;display:inline-block}
+.btn:hover{box-shadow:0 5px 18px rgba(212,175,55,0.6)}
+.btn.secondary{background:linear-gradient(135deg,#1B6B4C,#0F4C3A);border-color:#D4AF37;color:#FFE97F}
+.btn.danger{background:linear-gradient(135deg,#8B1528,#5A0E1A);border-color:#D4AF37}
+.btn.small{padding:6px 14px;font-size:0.85rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;background:rgba(11,61,46,0.7);padding:8px;border-radius:48px;border:1px solid rgba(212,175,55,0.4)}
+.tab-btn{background:transparent;border:none;padding:10px 24px;border-radius:40px;font-size:1rem;font-weight:700;cursor:pointer;color:#D4C88E}
+.tab-btn:hover{background:rgba(212,175,55,0.15);color:#FFE97F}
+.tab-btn.active{background:linear-gradient(135deg,#C41E3A,#8B1528);color:#FFE97F;border:1px solid #D4AF37}
+.tab-content{background:rgba(248,244,232,0.97);border-radius:28px;padding:24px;border:2px solid #D4AF37;color:#1A3D2E}
+.disclaimer{font-size:0.8rem;color:#6B5D3E;font-style:italic;text-align:center;margin:0 0 20px 0;padding:10px 14px;background:#FFF5E6;border-radius:14px;border:1px dashed #D4C88E;line-height:1.45}
+.category-title{font-size:1.35rem;margin:24px 0 16px;color:#8B1528;border-bottom:2px dashed #D4AF37;padding-bottom:8px;font-weight:800}
+.category-title:first-child{margin-top:0}
+.category-title::before{content:"❄ ";color:#1B6B4C}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.dish-card{border:2px solid #D4AF37;border-radius:20px;overflow:hidden;background:#FFFEF5;cursor:pointer;display:flex;flex-direction:column}
+.dish-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(212,175,55,0.4)}
+.dish-photo{aspect-ratio:1 / 1;width:100%;background:linear-gradient(135deg,#E8F4EC,#FFF5E6);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.dish-info{padding:12px;flex:1;display:flex;flex-direction:column}
+.dish-info h4{margin:0 0 6px;font-size:1.05rem;color:#0B3D2E;font-weight:800}
+.dish-meta{display:flex;gap:8px;font-size:0.8rem;color:#6B5D3E;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.when-badge{display:inline-block;background:#FFF5E6;border:1px solid #D4AF37;color:#8B1528;font-size:0.7rem;padding:2px 8px;border-radius:20px;font-weight:700}
+.dish-select{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+.dish-select label{display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer;color:#0B3D2E;font-weight:600}
+.dish-servings{border:1.5px solid #D4AF37;border-radius:20px;padding:4px 6px;background:#FFFEF5;color:#1A3D2E;font-weight:700;text-align:center}
+.servings-control{display:inline-flex;align-items:center;gap:4px}
+.serv-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid #D4AF37;background:#FFFEF5;color:#8B1528;font-weight:800;font-size:1rem;cursor:pointer;padding:0;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:background 0.15s}
+.serv-btn:hover:not(:disabled){background:#FFF5E6}
+.serv-btn:disabled{opacity:0.3;cursor:not-allowed}
+.servings-control input.dish-servings{-moz-appearance:textfield;width:50px}
+.servings-control input.dish-servings::-webkit-outer-spin-button,.servings-control input.dish-servings::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.dish-hint{font-size:0.7rem;color:#B8A888;text-align:center;margin-top:8px;font-style:italic}
+input[type="checkbox"]{accent-color:#C41E3A;width:18px;height:18px}
+.shopping-header{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.shopping-groups{display:flex;flex-direction:column;gap:24px}
+.shopping-category h4{margin:0 0 10px;font-size:1.15rem;color:#8B1528;border-bottom:2px solid #D4AF37;padding-bottom:6px;font-weight:800}
+.shopping-category h4::before{content:"🎄 "}
+.shopping-item{display:flex;align-items:center;justify-content:space-between;padding:10px 8px;border-bottom:1px dashed #D4C88E;gap:12px;flex-wrap:wrap}
+.shopping-item:hover{background:#FFF5E6}
+.shopping-item label{display:flex;align-items:center;gap:10px;flex:2;cursor:pointer;min-width:150px}
+.shopping-item .item-name{font-weight:600}
+.shopping-item .item-amount{flex:1.2;text-align:center;color:#6B5D3E;font-weight:600;font-size:0.9rem}
+.shopping-item .item-price{flex:1;text-align:right;font-weight:800;color:#C41E3A}
+.shopping-item.purchased .item-name{text-decoration:line-through;color:#B8A888}
+.shopping-item.purchased .item-amount,.shopping-item.purchased .item-price{color:#B8A888}
+.pack-badge{display:inline-block;background:#FFF5E6;border:1px solid #D4AF37;color:#8B1528;font-size:0.7rem;padding:1px 6px;border-radius:10px;margin-left:4px}
+.shopping-total{text-align:right;font-size:1.4rem;font-weight:900;margin-top:20px;padding-top:16px;border-top:3px double #D4AF37}
+.shopping-total strong{color:#C41E3A}
+.shopping-total-note{text-align:right;font-size:0.75rem;color:#8B7B5E;font-style:italic;margin-top:6px}
+.shopping-remaining{text-align:right;font-size:0.95rem;font-weight:600;color:#1B6B4C;margin-top:4px}
+.exact-need{display:block;font-size:0.75rem;color:#8B7B5E;margin-top:2px}
+.modal-overlay{position:fixed;inset:0;background:rgba(11,61,46,0.75);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.modal-content{background:#FFFEF5;border-radius:24px;padding:28px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;position:relative;border:2px solid #D4AF37;color:#1A3D2E}
+.modal-content.admin-modal{max-width:800px}
+.modal-close{position:absolute;top:12px;right:16px;background:#8B1528;border:2px solid #D4AF37;font-size:1.4rem;width:38px;height:38px;border-radius:50%;cursor:pointer;color:#FFE97F;font-weight:700}
+.modal-photo{width:100%;aspect-ratio:1 / 1;max-width:320px;object-fit:cover;border-radius:16px;margin:0 auto 16px;border:2px solid #D4AF37;display:block}
+.modal-content h2{margin-top:0;color:#8B1528}
+.modal-content h4{color:#1B6B4C}
+.modal-content p{color:#1A3D2E}
+.modal-when{display:inline-block;background:#FFF5E6;border:1px solid #D4AF37;color:#8B1528;padding:4px 12px;border-radius:20px;font-weight:700;font-size:0.85rem;margin:4px 0 8px}
+.modal-warning{background:#FFF5E6;border:1.5px dashed #C41E3A;border-radius:14px;padding:10px 14px;color:#8B1528;font-size:0.85rem;line-height:1.45;margin:12px 0}
+.modal-options{background:#E8F4EC;border:1px solid #D4AF37;border-radius:12px;padding:8px 12px;color:#1B6B4C;font-size:0.85rem;margin:8px 0}
+.fractional{color:#C41E3A}
+.recipe-rendered{line-height:1.55;color:#1A3D2E}
+.recipe-rendered h5{color:#8B1528;font-size:1.05rem;margin:12px 0 4px 0;font-weight:800}
+.recipe-rendered h5:first-child{margin-top:0}
+.recipe-rendered p{margin:0 0 10px 0;color:#1A3D2E}
+.recipe-rendered p:last-child{margin-bottom:0}
+.recipe-rendered strong{color:#0B3D2E;font-weight:800}
+.recipe-rendered em{color:#8B1528;font-style:italic}
+.ing-group{margin:0 0 14px 0}
+.ing-group:last-child{margin-bottom:0}
+.ing-group-head{font-weight:700;color:#8B1528;font-size:1rem;padding:6px 10px;background:#FFF5E6;border-left:4px solid #D4AF37;border-radius:6px;margin-bottom:8px}
+.ing-compare{display:flex;gap:20px;flex-wrap:wrap;margin:0}
+.ing-compare.single{max-width:420px}
+.ing-col{flex:1;min-width:180px}
+.ing-col-head{font-weight:700;color:#8B1528;font-size:0.88rem;padding-bottom:5px;border-bottom:2px solid #D4AF37;margin-bottom:6px}
+.ing-list{list-style:none;padding:0;margin:0}
+.ing-list li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #D4C88E;font-size:0.92rem}
+.ing-list li:last-child{border-bottom:none}
+.ing-name{color:#1A3D2E;flex:1}
+.ing-amt{font-weight:700;color:#0B3D2E;white-space:nowrap}
+.ing-amt.fractional{color:#C41E3A}
+.ing-group-edit{background:#FFF9EC;border:1.5px dashed #D4C88E;border-radius:14px;padding:12px;margin-bottom:12px}
+.ing-group-edit-title{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ing-group-edit-title input{flex:1;font-weight:700;color:#8B1528;background:transparent;border:none;border-bottom:1.5px solid #D4AF37;border-radius:0;padding:4px 2px;font-size:1rem;margin:0}
+.ing-group-edit-title input:focus{outline:none;border-bottom-color:#C41E3A}
+.ing-group-edit-items{display:flex;flex-direction:column;gap:4px}
+.ing-group-edit .ingredient-row{background:#FFFEF5}
+.ing-group-edit-empty{font-size:0.85rem;color:#8B7B5E;font-style:italic;padding:4px 0}
+.add-ing-to-group{margin-top:6px}
+.ing-group-ungrouped{border-color:#B8A888;background:#F5EFE0}
+.ing-group-ungrouped .ing-group-edit-title .title-text{font-weight:700;color:#6B5D3E;font-size:1rem;flex:1}
+.admin-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.admin-item{display:flex;justify-content:space-between;align-items:center;background:#FFFEF5;padding:14px 18px;border-radius:16px;gap:12px;flex-wrap:wrap;border:1.5px solid #D4C88E}
+.admin-item.active-item{background:linear-gradient(135deg,#FFF5E6,#E8F4EC);border:2px solid #D4AF37}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;align-self:flex-start}
+.badge{background:#C41E3A;color:#FFE97F;font-size:0.7rem;padding:3px 10px;border-radius:20px;margin-left:8px;font-weight:800;border:1px solid #D4AF37}
+.small{font-size:0.8rem;color:#6B5D3E;margin-top:4px}
+.recipe-preview{font-size:0.82rem;color:#8B7B5E;font-style:italic;margin-top:6px;line-height:1.35}
+.io-section{display:flex;flex-direction:column;gap:20px}
+.io-section h3{margin:0;color:#8B1528}
+.io-section .btn{width:fit-content}
+.publish-block{background:linear-gradient(135deg,#FFF5E6,#E8F4EC);border:2px solid #D4AF37;border-radius:16px;padding:20px}
+.publish-block h3{color:#C41E3A;margin-bottom:12px}
+.publish-block p{margin:8px 0}
+.publish-block ol{margin:12px 0 0 20px;padding:0}
+.publish-block li{margin-bottom:8px;line-height:1.5}
+.ingredient-row{display:flex;gap:8px;align-items:center;margin-bottom:0;flex-wrap:wrap;background:#FFF5E6;padding:8px 10px;border-radius:14px;border:1px dashed #D4C88E}
+.ingredient-row select,.ingredient-row input{padding:8px 12px;border:1.5px solid #D4C88E;border-radius:20px;background:#FFFEF5;color:#1A3D2E}
+.ingredient-row input.ing-product-name{flex:2;min-width:160px}
+.ingredient-row input.ing-amount{width:80px}
+.ingredient-row select.ing-unit{width:70px}
+.converter-preview{font-size:0.78rem;color:#6B5D3E;margin:2px 0 6px 6px}
+.converter-preview.error{color:#C41E3A}
+.kbzhu-inputs{display:flex;gap:8px;flex-wrap:wrap}
+.kbzhu-inputs input{width:80px;padding:8px 12px;border:1.5px solid #D4C88E;border-radius:20px;background:#FFFEF5}
+label{display:block;margin:12px 0 4px;font-weight:700;color:#1B6B4C;font-size:0.92rem}
+input[type="text"],input[type="number"],textarea,select{width:100%;padding:10px 14px;border:1.5px solid #D4C88E;border-radius:20px;font-size:1rem;margin-bottom:8px;background:#FFFEF5;color:#1A3D2E}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#C41E3A}
+textarea{resize:vertical}
+.modal-actions{display:flex;gap:12px;margin-top:20px;justify-content:flex-end}
+.pack-box{background:#FFF5E6;border:1.5px dashed #D4AF37;border-radius:16px;padding:12px;margin-bottom:8px}
+.pack-box p{margin:0 0 8px;font-size:0.85rem;color:#6B5D3E}
+.form-hint{font-size:0.8rem;color:#8B7B5E;font-style:italic;margin:-4px 0 8px;line-height:1.4}
+.limit-box{background:#FFF5E6;border:1.5px dashed #D4AF37;border-radius:16px;padding:12px;margin-bottom:8px}
+.limit-box p{margin:0 0 8px;font-size:0.85rem;color:#6B5D3E}
+.admin-category-title{font-size:1.1rem;color:#8B1528;margin:24px 0 12px;padding-bottom:6px;border-bottom:2px dashed #D4AF37;font-weight:800}
+.admin-category-title:first-of-type{margin-top:8px}
+.admin-category-title::before{content:"📦 "}
+.admin-category-title.dish::before{content:"🍲 "}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.admin-product-card{background:#FFFEF5;border:1.5px solid #D4C88E;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.admin-product-card .card-name{font-weight:700;color:#0B3D2E;font-size:1.02rem}
+.admin-product-card .card-meta{font-size:0.82rem;color:#6B5D3E}
+.admin-product-card .card-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+@media(max-width:640px){
+.cards-grid{grid-template-columns:1fr}
+.app-header{flex-direction:column;align-items:flex-start}
+.app-header h1{font-size:1.5rem}
+.modal-content{max-height:100vh;border-radius:0;padding:20px}
+.modal-overlay{padding:0;align-items:flex-start}
+.admin-item{flex-direction:column;align-items:flex-start}
+.products-grid{grid-template-columns:1fr}
+.ingredient-row input.ing-product-name{min-width:100%}
+.ing-compare{gap:12px}
+.ing-col{min-width:140px}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="container" style="text-align:center;padding:60px 16px;"><h1>🎄 Новогодний стол 2027 🎁</h1><p id="bootMsg">Загрузка меню…</p></div></div>
+<div id="modalRoot"></div>
+
+<script>
+window.addEventListener('error', function(e){
+  try {
+    var box = document.getElementById('errBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'errBox';
+      box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;background:#8B1528;color:#fff;padding:10px 12px;border-radius:10px;font:12px/1.4 monospace;z-index:99999;white-space:pre-wrap;word-break:break-all;';
+      (document.body || document.documentElement).appendChild(box);
+    }
+    var msg = 'Ошибка скрипта: ' + (e.message || e);
+    if (e.filename) msg += '\n' + (e.filename.split('/').pop() || '') + ':' + (e.lineno || '');
+    box.textContent = (box.textContent ? box.textContent + '\n' : '') + msg;
+  } catch (x) {}
+});
+
+// ===DATA_START===
+const DEFAULT_PRODUCT_CATEGORIES = [
+  "Мясо",
+  "Овощи",
+  "Фрукты",
+  "Молочные продукты",
+  "Бакалея",
+  "Специи",
+  "Рыба",
+  "Напитки",
+  "Прочее"
+];
+const DEFAULT_DISH_CATEGORIES = [
+  "Закуски",
+  "Салаты",
+  "Горячее",
+  "Гарниры",
+  "Десерты",
+  "Напитки"
+];
+const DEFAULT_PRODUCTS = [
+  {
+    "id": "p1",
+    "name": "Мука",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 342,
+      "protein": 10.3,
+      "fat": 1.1,
+      "carbs": 68.9
+    },
+    "density": 0.65,
+    "soldAsWhole": true,
+    "packAmount": 1000,
+    "packPrice": 70
+  },
+  {
+    "id": "p2",
+    "name": "Молоко",
+    "category": "Молочные продукты",
+    "unit": "мл",
+    "price": 0,
+    "kbzhu": {
+      "calories": 60,
+      "protein": 3,
+      "fat": 3,
+      "carbs": 4
+    },
+    "density": 1.03,
+    "soldAsWhole": true,
+    "packAmount": 1000,
+    "packPrice": 120
+  },
+  {
+    "id": "p_1794936726475_wlcc3r",
+    "name": "Шоколад белый",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 540,
+      "protein": 11,
+      "fat": 32,
+      "carbs": 51
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 80,
+    "packPrice": 110
+  },
+  {
+    "id": "p_1794936726475_iksc8x",
+    "name": "Шоколад молочный",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 540,
+      "protein": 5,
+      "fat": 33,
+      "carbs": 56
+    },
+    "density": 1.3,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 80,
+    "packPrice": 100
+  },
+  {
+    "id": "p_1794936726475_lkj69e",
+    "name": "Шоколад горький",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 539,
+      "protein": 6,
+      "fat": 35,
+      "carbs": 48
+    },
+    "density": 1.3,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 80,
+    "packPrice": 120
+  },
+  {
+    "id": "p_1794936726475_kiohtt",
+    "name": "Сливки для взбивания 33%",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 332,
+      "protein": 2,
+      "fat": 33,
+      "carbs": 3
+    },
+    "density": 1.01,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1000,
+    "packPrice": 500
+  },
+  {
+    "id": "p_1794936726475_x74ie4",
+    "name": "Сахар",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 399,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 99
+    },
+    "density": 0.85,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1000,
+    "packPrice": 70
+  },
+  {
+    "id": "p_1794936726475_v7v6yf",
+    "name": "Яйцо куриное С1",
+    "category": "Прочее",
+    "unit": "шт",
+    "price": 0,
+    "kbzhu": {
+      "calories": 157,
+      "protein": 12.7,
+      "fat": 11.5,
+      "carbs": 0.7
+    },
+    "density": 1,
+    "avgWeightPerPiece": 60,
+    "soldAsWhole": true,
+    "packAmount": 10,
+    "packPrice": 100
+  },
+  {
+    "id": "p_1794936726475_82coau",
+    "name": "Желатин",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 355,
+      "protein": 87,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 10,
+    "packPrice": 50
+  },
+  {
+    "id": "p_1794936726475_ipk0rv",
+    "name": "Вода",
+    "category": "Напитки",
+    "unit": "мл",
+    "price": 0,
+    "kbzhu": {
+      "calories": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726475_tvnz2o",
+    "name": "Белки яичные пастеризованные",
+    "category": "Прочее",
+    "unit": "мл",
+    "price": 0,
+    "kbzhu": {
+      "calories": 56,
+      "protein": 13,
+      "fat": 0,
+      "carbs": 1
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 330,
+    "packPrice": 130
+  },
+  {
+    "id": "p_1794936726475_5heh74",
+    "name": "Сахарная пудра",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 400,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 100
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 250,
+    "packPrice": 75
+  },
+  {
+    "id": "p_1794936726475_6fm2b5",
+    "name": "Сок лимона",
+    "category": "Специи",
+    "unit": "мл",
+    "price": 0,
+    "kbzhu": {
+      "calories": 30,
+      "protein": 0.4,
+      "fat": 0,
+      "carbs": 9.5
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 115,
+    "packPrice": 60
+  },
+  {
+    "id": "p_1794936726475_9l3ay9",
+    "name": "Кукурузный крахмал",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 351,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 85
+    },
+    "density": 0.8,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 200,
+    "packPrice": 50
+  },
+  {
+    "id": "p_1794936726475_uj3ncv",
+    "name": "Творожный сыр",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 296,
+      "protein": 6.4,
+      "fat": 28.5,
+      "carbs": 3.5
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 400,
+    "packPrice": 320
+  },
+  {
+    "id": "p_1794936726475_b7a2g9",
+    "name": "Ягоды замороженные (малина, клубника, смородина, вишня)",
+    "category": "Прочее",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 39,
+      "protein": 0.9,
+      "fat": 0.4,
+      "carbs": 8
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 500,
+    "packPrice": 400
+  },
+  {
+    "id": "p_1794936726475_hokrvk",
+    "name": "Шампиньоны",
+    "category": "Овощи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 27,
+      "protein": 24.3,
+      "fat": 1,
+      "carbs": 0.1
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 250,
+    "packPrice": 100
+  },
+  {
+    "id": "p_1794936726475_don1sx",
+    "name": "Лук репчатый",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 60,
+    "kbzhu": {
+      "calories": 41,
+      "protein": 1.4,
+      "fat": 0.2,
+      "carbs": 8.2
+    },
+    "density": 1,
+    "avgWeightPerPiece": 100,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726475_si8s26",
+    "name": "Сыр Российский",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 340,
+      "protein": 21,
+      "fat": 28.5,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 200,
+    "packPrice": 200
+  },
+  {
+    "id": "p_1794936726475_v5tpqb",
+    "name": "Орехи грецкие",
+    "category": "Овощи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 656,
+      "protein": 16,
+      "fat": 61,
+      "carbs": 11
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 100,
+    "packPrice": 140
+  },
+  {
+    "id": "p_1794936726475_hpf77x",
+    "name": "Куриное филе",
+    "category": "Мясо",
+    "unit": "кг",
+    "price": 500,
+    "kbzhu": {
+      "calories": 113,
+      "protein": 23.6,
+      "fat": 1.9,
+      "carbs": 0.4
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726475_zmtyxd",
+    "name": "Чеснок (зубчик)",
+    "category": "Овощи",
+    "unit": "шт",
+    "price": 0,
+    "kbzhu": {
+      "calories": 149,
+      "protein": 6,
+      "fat": 0,
+      "carbs": 33
+    },
+    "density": 1,
+    "avgWeightPerPiece": 40,
+    "soldAsWhole": true,
+    "packAmount": 10,
+    "packPrice": 30
+  },
+  {
+    "id": "p_1794936726475_2lrepn",
+    "name": "Майонез",
+    "category": "Молочные продукты",
+    "unit": "мл",
+    "price": 0,
+    "kbzhu": {
+      "calories": 614.6,
+      "protein": 0.3,
+      "fat": 67,
+      "carbs": 2.6
+    },
+    "density": 0.92,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 400,
+    "packPrice": 130
+  },
+  {
+    "id": "p_1794936726475_yblmxp",
+    "name": "Форель слабосоленная",
+    "category": "Рыба",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 140,
+      "protein": 22,
+      "fat": 6,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 200,
+    "packPrice": 450
+  },
+  {
+    "id": "p_1794936726475_jwy9bq",
+    "name": "Огурец свежий",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 150,
+    "kbzhu": {
+      "calories": 15,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 2
+    },
+    "density": 1,
+    "avgWeightPerPiece": 130,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726475_gr3ba3",
+    "name": "Сыр колбасный копченный плавленный",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 271,
+      "protein": 23,
+      "fat": 19,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 400,
+    "packPrice": 200
+  },
+  {
+    "id": "p_1794936726475_lohm84",
+    "name": "Хлеб тостовый",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 300,
+      "protein": 8,
+      "fat": 6,
+      "carbs": 54
+    },
+    "density": 1,
+    "avgWeightPerPiece": 28,
+    "soldAsWhole": true,
+    "packAmount": 320,
+    "packPrice": 70
+  },
+  {
+    "id": "p_1794936726475_i2ma4g",
+    "name": "Бекон сырокопченый",
+    "category": "Мясо",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 410,
+      "protein": 13,
+      "fat": 40,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 150,
+    "packPrice": 130
+  },
+  {
+    "id": "p_1794936726475_33hsjg",
+    "name": "Сыр плавленный в ломтиках",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 285,
+      "protein": 14,
+      "fat": 23,
+      "carbs": 4
+    },
+    "density": 1,
+    "avgWeightPerPiece": 19,
+    "soldAsWhole": true,
+    "packAmount": 150,
+    "packPrice": 110
+  },
+  {
+    "id": "p_1794936726475_75m8y9",
+    "name": "Помидор свежий",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 320,
+    "kbzhu": {
+      "calories": 18,
+      "protein": 1,
+      "fat": 0,
+      "carbs": 3
+    },
+    "density": 1,
+    "avgWeightPerPiece": 120,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726475_wpz0ib",
+    "name": "Масло подсолнечное",
+    "category": "Бакалея",
+    "unit": "л",
+    "price": 130,
+    "kbzhu": {
+      "calories": 899,
+      "protein": 0,
+      "fat": 99,
+      "carbs": 0
+    },
+    "density": 0.92,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1,
+    "packPrice": 130
+  },
+  {
+    "id": "p_1794936726475_q4vrxs",
+    "name": "Укроп",
+    "category": "Овощи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 305,
+      "protein": 16,
+      "fat": 15,
+      "carbs": 55
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 50,
+    "packPrice": 100
+  },
+  {
+    "id": "p_1794936726475_60iwlv",
+    "name": "Карбонад свиной (отруб спинно-поясничный бескостный)",
+    "category": "Мясо",
+    "unit": "кг",
+    "price": 500,
+    "kbzhu": {
+      "calories": 180,
+      "protein": 19,
+      "fat": 12,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726475_1forj2",
+    "name": "Горчица в тюбике",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 220,
+      "protein": 8,
+      "fat": 11,
+      "carbs": 18
+    },
+    "density": 1.2,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 100,
+    "packPrice": 40
+  },
+  {
+    "id": "p_1794936726475_cdcn8v",
+    "name": "Соль",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 1.2,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1000,
+    "packPrice": 35
+  },
+  {
+    "id": "p_1794936726475_ob0zdo",
+    "name": "Перец (смесь)",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 100,
+    "packPrice": 100
+  },
+  {
+    "id": "p_1794936726476_mpe9v5",
+    "name": "Помидоры-черри",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 550,
+    "kbzhu": {
+      "calories": 18,
+      "protein": 0.8,
+      "fat": 0.2,
+      "carbs": 3.5
+    },
+    "density": 1,
+    "avgWeightPerPiece": 15,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_3pjv5y",
+    "name": "Перец болгарский",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 350,
+    "kbzhu": {
+      "calories": 27,
+      "protein": 1.3,
+      "fat": 0.1,
+      "carbs": 5.3
+    },
+    "density": 1,
+    "avgWeightPerPiece": 170,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_zvecpg",
+    "name": "Моцарелла в шариках",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 231,
+      "protein": 16.5,
+      "fat": 17,
+      "carbs": 3
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 125,
+    "packPrice": 140
+  },
+  {
+    "id": "p_1794936726476_51qe59",
+    "name": "Оливковое масло",
+    "category": "Специи",
+    "unit": "л",
+    "price": 0,
+    "kbzhu": {
+      "calories": 890,
+      "protein": 0,
+      "fat": 99,
+      "carbs": 0
+    },
+    "density": 0.92,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 0.25,
+    "packPrice": 300
+  },
+  {
+    "id": "p_1794936726476_1j4kt0",
+    "name": "Мука пшеничная в/с",
+    "category": "Бакалея",
+    "unit": "кг",
+    "price": 70,
+    "kbzhu": {
+      "calories": 342,
+      "protein": 10.3,
+      "fat": 1.1,
+      "carbs": 68.9
+    },
+    "density": 0.65,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1,
+    "packPrice": 70
+  },
+  {
+    "id": "p_1794936726476_e6np2j",
+    "name": "Какао-порошок",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 350,
+      "protein": 24,
+      "fat": 15,
+      "carbs": 10
+    },
+    "density": 0.5,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 100,
+    "packPrice": 140
+  },
+  {
+    "id": "p_1794936726476_z6oam1",
+    "name": "Сода",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 0.9,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 500,
+    "packPrice": 45
+  },
+  {
+    "id": "p_1794936726476_7s1dbp",
+    "name": "Разрыхлитель",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 230,
+      "protein": 3,
+      "fat": 0.5,
+      "carbs": 53
+    },
+    "density": 0.8,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 10,
+    "packPrice": 20
+  },
+  {
+    "id": "p_1794936726476_nn2y7l",
+    "name": "Кефир 3,2%",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 55,
+      "protein": 3,
+      "fat": 3.2,
+      "carbs": 4
+    },
+    "density": 1.03,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1000,
+    "packPrice": 105
+  },
+  {
+    "id": "p_1794936726476_ii71i0",
+    "name": "Краситель пищевой красный",
+    "category": "Прочее",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 277,
+      "protein": 4.1,
+      "fat": 0.1,
+      "carbs": 62.9
+    },
+    "density": 1.2,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 100,
+    "packPrice": 200
+  },
+  {
+    "id": "p_1794936726476_0wgxn2",
+    "name": "Маскарпоне сыр",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 360,
+      "protein": 4,
+      "fat": 36,
+      "carbs": 4.5
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 250,
+    "packPrice": 300
+  },
+  {
+    "id": "p_1794936726476_235o13",
+    "name": "Ванилин",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1.5,
+    "packPrice": 15
+  },
+  {
+    "id": "p_1794936726476_55sfco",
+    "name": "Коржи для торта Наполеон слоенные",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 468,
+      "protein": 8.2,
+      "fat": 24.4,
+      "carbs": 53.8
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 380,
+    "packPrice": 200
+  },
+  {
+    "id": "p_1794936726476_y3oplj",
+    "name": "Масло сливочное 82,5%",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 748,
+      "protein": 0.6,
+      "fat": 82.5,
+      "carbs": 0.8
+    },
+    "density": 0.91,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 180,
+    "packPrice": 190
+  },
+  {
+    "id": "p_1794936726476_1fju8p",
+    "name": "Молоко сгущенное с сахаром",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 330,
+      "protein": 8,
+      "fat": 8.5,
+      "carbs": 56
+    },
+    "density": 1.3,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 380,
+    "packPrice": 150
+  },
+  {
+    "id": "p_1794936726476_rsw91i",
+    "name": "Кипяток",
+    "category": "Напитки",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_t1thwf",
+    "name": "Фарш (свинина-говядина)",
+    "category": "Мясо",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 318,
+      "protein": 12,
+      "fat": 30,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 400,
+    "packPrice": 160
+  },
+  {
+    "id": "p_1794936726476_1trrri",
+    "name": "Тортилья пшеничная",
+    "category": "Бакалея",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 290,
+      "protein": 8,
+      "fat": 7,
+      "carbs": 55
+    },
+    "density": 1,
+    "avgWeightPerPiece": 65,
+    "soldAsWhole": true,
+    "packAmount": 260,
+    "packPrice": 70
+  },
+  {
+    "id": "p_1794936726476_87na4s",
+    "name": "Свёкла",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 70,
+    "kbzhu": {
+      "calories": 42,
+      "protein": 1.5,
+      "fat": 0.1,
+      "carbs": 8.8
+    },
+    "density": 1,
+    "avgWeightPerPiece": 200,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_21gw2k",
+    "name": "Брынза",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 260,
+      "protein": 17,
+      "fat": 20,
+      "carbs": 2
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 200,
+    "packPrice": 190
+  },
+  {
+    "id": "p_1794936726476_xr4kex",
+    "name": "Руккола",
+    "category": "Овощи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 25,
+      "protein": 2.6,
+      "fat": 0.7,
+      "carbs": 3.7
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 75,
+    "packPrice": 135
+  },
+  {
+    "id": "p_1794936726476_qff565",
+    "name": "Картофель",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 100,
+    "kbzhu": {
+      "calories": 77,
+      "protein": 0.2,
+      "fat": 0.1,
+      "carbs": 17
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_ojfe7k",
+    "name": "Паприка молотая",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 282,
+      "protein": 14.1,
+      "fat": 12.9,
+      "carbs": 19.1
+    },
+    "density": 0.45,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 25,
+    "packPrice": 90
+  },
+  {
+    "id": "p_1794936726476_6ict1y",
+    "name": "Розмарин сушенный",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 331,
+      "protein": 4.9,
+      "fat": 15.2,
+      "carbs": 64.1
+    },
+    "density": 0.34,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 15,
+    "packPrice": 80
+  },
+  {
+    "id": "p_1794936726476_34u8rd",
+    "name": "Морковь",
+    "category": "Овощи",
+    "unit": "кг",
+    "price": 30,
+    "kbzhu": {
+      "calories": 41,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 10
+    },
+    "density": 1,
+    "avgWeightPerPiece": 100,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_6wu4wk",
+    "name": "Брокколи",
+    "category": "Овощи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 30,
+      "protein": 2.5,
+      "fat": 0.4,
+      "carbs": 4.5
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 400,
+    "packPrice": 180
+  },
+  {
+    "id": "p_1794936726476_g4qm2b",
+    "name": "Цветная капуста",
+    "category": "Овощи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 34,
+      "protein": 2.5,
+      "fat": 0.3,
+      "carbs": 5.4
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 400,
+    "packPrice": 160
+  },
+  {
+    "id": "p_1794936726476_cqypuo",
+    "name": "Курица (тушка)",
+    "category": "Мясо",
+    "unit": "кг",
+    "price": 290,
+    "kbzhu": {
+      "calories": 190,
+      "protein": 16,
+      "fat": 14,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 2000,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_qwghwv",
+    "name": "Апельсин",
+    "category": "Фрукты",
+    "unit": "кг",
+    "price": 180,
+    "kbzhu": {
+      "calories": 43,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 8.1
+    },
+    "density": 1,
+    "avgWeightPerPiece": 200,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726476_jae8qc",
+    "name": "Мята свежая",
+    "category": "Овощи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 70,
+      "protein": 3.8,
+      "fat": 0.9,
+      "carbs": 6.9
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 50,
+    "packPrice": 160
+  },
+  {
+    "id": "p_1794936726477_7i368f",
+    "name": "Кориандр",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 298,
+      "protein": 12.3,
+      "fat": 17.7,
+      "carbs": 13.1
+    },
+    "density": 0.53,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 30,
+    "packPrice": 115
+  },
+  {
+    "id": "p_1794936726477_45bix5",
+    "name": "Мускатный орех",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 525,
+      "protein": 5.8,
+      "fat": 36.3,
+      "carbs": 28.5
+    },
+    "density": 0.47,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 18,
+    "packPrice": 135
+  },
+  {
+    "id": "p_1794936726477_81za37",
+    "name": "Форель (стейки)",
+    "category": "Рыба",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 130,
+      "protein": 20,
+      "fat": 6,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 130,
+    "soldAsWhole": true,
+    "packAmount": 400,
+    "packPrice": 700
+  },
+  {
+    "id": "p_1794936726477_dy8d0t",
+    "name": "Сметана 20%",
+    "category": "Молочные продукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 202,
+      "protein": 2.5,
+      "fat": 20,
+      "carbs": 3.1
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 300,
+    "packPrice": 89
+  },
+  {
+    "id": "p_1794936726477_tk4qa0",
+    "name": "Лимон",
+    "category": "Фрукты",
+    "unit": "кг",
+    "price": 210,
+    "kbzhu": {
+      "calories": 29,
+      "protein": 1.1,
+      "fat": 0.3,
+      "carbs": 0.9
+    },
+    "density": 1,
+    "avgWeightPerPiece": 120,
+    "soldAsWhole": false,
+    "packAmount": 0,
+    "packPrice": 0
+  },
+  {
+    "id": "p_1794936726477_zka37r",
+    "name": "Ананас консервированный (кольца)",
+    "category": "Фрукты",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 60,
+      "protein": 0.4,
+      "fat": 0,
+      "carbs": 15
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 565,
+    "packPrice": 150
+  },
+  {
+    "id": "p_1794936726477_y77avc",
+    "name": "Тимьян сушенный",
+    "category": "Специи",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 276,
+      "protein": 9.1,
+      "fat": 7.4,
+      "carbs": 27
+    },
+    "density": 0.34,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 14,
+    "packPrice": 115
+  },
+  {
+    "id": "p_1794936726477_zps8uh",
+    "name": "Говядина (мякоть лопатки)",
+    "category": "Мясо",
+    "unit": "г",
+    "price": 0,
+    "kbzhu": {
+      "calories": 237,
+      "protein": 15,
+      "fat": 19,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 600,
+    "packPrice": 770
+  },
+  {
+    "id": "p_1796032753566",
+    "name": "Уксус",
+    "category": "Специи",
+    "unit": "л",
+    "price": 0,
+    "kbzhu": {
+      "calories": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    "density": 1,
+    "avgWeightPerPiece": 0,
+    "soldAsWhole": true,
+    "packAmount": 1,
+    "packPrice": 50
+  }
+];
+const DEFAULT_MENU_SETS = [
+  {
+    "id": "set1",
+    "name": "Новогодний стол 2027",
+    "theme": "newyear",
+    "dishes": [
+      {
+        "id": "d_1795939135756_h4apnq",
+        "name": "Три шоколада (порционная подача)",
+        "category": "Десерты",
+        "whenToCook": "eve",
+        "photoUrl": "https://sun9-4.vkuserphoto.ru/s/v1/ig2/jQF4HuLdYHFB581JOCDfLeBwR48Qm9it88qeu-omsxOUxHGgP9wqgw1kHD24j5cd222xQruA4Qi_ay2s9PJmzfrY.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&cs=2560x0",
+        "servings": 16,
+        "limitServings": true,
+        "servingsMultiplicity": 1,
+        "recipe": "Мусс для каждого слоя готовится одинаково, только добавляется разный шоколад. Количество ингредиентов на каждый слой указано в таблице. Порядок слоёв любой, по желанию. Я готовлю в такой последовательности снизу вверх: горький, молочный, белый. И разливаю в прозрачные стаканчики объемом 250 мл. В один стаканчик примерно 30 г одного слоя.\n## Приготовление одного слоя\nПовторить 3 раза с разным шоколадом. **Каждый слой должен застыть прежде, чем готовится следующий** — иначе слои смешаются.\nЖелатин залить водой и оставить набухать **5–10 минут**.\nЯйцо + сахар + молоко сразу смешать в сотейнике венчиком до однородности. Поставить на **медленный огонь** и, постоянно помешивая венчиком, довести до загустения. Ориентир: масса станет заметно гуще, чем была. Окунуть венчик и провести по нему пальцем — дорожка должна держаться, а не заплывать. Или по краям появятся мелкие пузырьки и пойдёт пар — снимайте, не доводя до кипения.\nСнять с огня, добавить шоколад нужного сорта и перемешать до полного растворения. Остудить до **комнатной температуры**.\nОхлаждённые сливки взбить миксером до мягких пиков — **держат форму, но не «стоят колом»**. Если перевзбились и стали плотнее — не страшно, мусс всё равно получится вкусным, но текстура будет нежнее, если следить за моментом. Аккуратно соединить с остывшей заварной массой венчиком или лопаткой — короткими движениями снизу вверх, чтобы не перебить воздушность сливок.\nНабухший желатин распустить в микроволновке короткими импульсами по 7 секунд — **не доводить до кипения**! Можно растопить заранее, пока остывает заварная масса; если начнёт схватываться, прогрейте ещё раз. Влить тонкой струйкой в мусс, постоянно помешивая венчиком.\nРазлить мусс по стаканчикам — примерно по 30 г в каждый. **Удобно использовать кондитерский мешок** (или плотный пакет с отрезанным уголком) — так края стаканчика остаются чистыми, а слой получается ровным. Убрать в холодильник на **2 часа** до полного застывания.\n## Про шоколад\n**Тёмный шоколад даёт более густой мусс** — в нём больше какао-масла и меньше сахара, поэтому при остывании он застывает плотнее. Молочный — средний. Белый — самый нежный и жидковатый (в нём больше сахара и какао-масла, но меньше сухих веществ какао). Это нормально — у каждого слоя своя текстура, они не смешиваются.\n**На практике:** тёмный слой получается очень плотным — его удобнее раскладывать ложкой или кондитерским мешком и разравнивать, а не наливать. Можно слегка потрясти стаканчик, чтобы мусс осел и вышел воздух. Белый, наоборот, жидкий — его заливайте тонкой струйкой на центр, чтобы не задеть стенки. Слои не смешаются, если предыдущий застыл.\n## Сборка\nЗаливать слои по очереди, каждый раз давая предыдущему полностью застыть в холодильнике — **по 2 часа на слой**. Готовый десерт убрать в холодильник **минимум на 2–3 часа**, лучше — на ночь.\n## Украшение\nПо желанию — тёртый шоколад, ягоды, какао.\n## Можно приготовить одним целым тортом\nЕсть два варианта.\n**Вариант 1 — сразу в красивой форме.** Заливаем слои прямо в форму и подаём в ней. Порядок снизу вверх: горький, молочный, белый — тогда сверху окажется белый слой и не нужно ничего переворачивать. Каждому слою даём схватиться, прежде чем заливать следующий.\n**Вариант 2 — в разъёмном кольце.** Дно застилаем пищевой плёнкой и прижимаем её к стенкам кольца. Сверху внутрь кольца вставляем ацетатную плёнку — она плотная, держит форму и хорошо снимается. Ацетат прижимает пищевую плёнку к дну, чтобы мусс не протёк. **Порядок обратный** — заливаем так, чтобы после переворота слои встали как в стаканчиках: снизу горький, сверху белый. Значит, в форму первым идёт белый, потом молочный, потом горький. Каждому слою даём схватиться. Когда торт застынет, переворачиваем его на блюдо, снимаем кольцо, ацетатную и пищевую плёнки — сверху окажется белый слой.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_wlcc3r",
+            "amount": 95,
+            "unit": "г",
+            "group": "Белый мусс"
+          },
+          {
+            "productId": "p_1794936726475_82coau",
+            "amount": 8,
+            "unit": "г",
+            "group": "Белый мусс"
+          },
+          {
+            "productId": "p_1794936726475_ipk0rv",
+            "amount": 48,
+            "unit": "мл",
+            "group": "Белый мусс"
+          },
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 1,
+            "unit": "шт",
+            "group": "Белый мусс"
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 50,
+            "unit": "г",
+            "group": "Белый мусс"
+          },
+          {
+            "productId": "p2",
+            "amount": 80,
+            "unit": "мл",
+            "group": "Белый мусс"
+          },
+          {
+            "productId": "p_1794936726475_kiohtt",
+            "amount": 200,
+            "unit": "мл",
+            "group": "Белый мусс"
+          },
+          {
+            "productId": "p_1794936726475_iksc8x",
+            "amount": 95,
+            "unit": "г",
+            "group": "Молочный мусс"
+          },
+          {
+            "productId": "p_1794936726475_82coau",
+            "amount": 8,
+            "unit": "г",
+            "group": "Молочный мусс"
+          },
+          {
+            "productId": "p_1794936726475_ipk0rv",
+            "amount": 48,
+            "unit": "мл",
+            "group": "Молочный мусс"
+          },
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 1,
+            "unit": "шт",
+            "group": "Молочный мусс"
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 50,
+            "unit": "г",
+            "group": "Молочный мусс"
+          },
+          {
+            "productId": "p2",
+            "amount": 80,
+            "unit": "мл",
+            "group": "Молочный мусс"
+          },
+          {
+            "productId": "p_1794936726475_kiohtt",
+            "amount": 200,
+            "unit": "мл",
+            "group": "Молочный мусс"
+          },
+          {
+            "productId": "p_1794936726475_lkj69e",
+            "amount": 95,
+            "unit": "г",
+            "group": "Темный мусс"
+          },
+          {
+            "productId": "p_1794936726475_82coau",
+            "amount": 8,
+            "unit": "г",
+            "group": "Темный мусс"
+          },
+          {
+            "productId": "p_1794936726475_ipk0rv",
+            "amount": 48,
+            "unit": "мл",
+            "group": "Темный мусс"
+          },
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 1,
+            "unit": "шт",
+            "group": "Темный мусс"
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 50,
+            "unit": "г",
+            "group": "Темный мусс"
+          },
+          {
+            "productId": "p2",
+            "amount": 80,
+            "unit": "мл",
+            "group": "Темный мусс"
+          },
+          {
+            "productId": "p_1794936726475_kiohtt",
+            "amount": 200,
+            "unit": "мл",
+            "group": "Темный мусс"
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_df2sbs",
+        "name": "Меренговый рулет",
+        "category": "Десерты",
+        "whenToCook": "eve",
+        "photoUrl": "https://sun9-63.vkuserphoto.ru/s/v1/ig2/4xSnFnomlS5U-A3BwZT9H-lqiX7raZNFHT0GLNfgxuqUn1VW8aGn5F5GIzWoVXj90dprAIvWVD5_QpYlm9ZDmz8N.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=cTYkW5xdOfq7Fh2sU6f_eJIU_BYMEjE6tJuWDTphSSI&cs=2560x0",
+        "servings": 8,
+        "limitServings": true,
+        "servingsMultiplicity": 2,
+        "recipe": "Яичные белки заранее достать из холодильника — они должны быть **комнатной температуры**. Можно использовать куриные яйца, тогда нужно отделить белки от желтков. И использовать только белки. Потребуется 6 яиц.\nПосуда и венчик для взбивания должны быть **абсолютно чистыми и обезжиренными** — протереть уксусом или долькой лимона. Капля жира не даст белкам взбиться.\nПока белки набирают комнатную температуру, подготовить ягодное конфи.\n## Ягодное конфи\nЯгоды **не размораживаем** — кладём замороженными прямо в сотейник. Так они лучше держат форму и отдают меньше сока.\nЯгоды засыпать сахаром и поставить на средний огонь. Первые 2–3 минуты **помешивать почаще**, чтобы не пригорело на дне, пока ягоды тают. Дождаться, пока масса станет горячей и закипит.\nКрахмал развести в 1,5 ст. л. **холодной воды** до однородности, без комков. Влить в кипящие ягоды, активно помешивая. Проварить 1–2 минуты — масса должна заметно загустеть и держаться на ложке.\nСнять с огня, переложить в чистую посуду, накрыть **плёнкой в контакт** (плёнка прямо на поверхность, чтобы не образовалась корочка). Остудить до комнатной температуры, затем убрать в холодильник на 30–60 минут.\nКонфи должно получиться густым, как плотное варенье. Если после остывания кажется жидковатым — вернуть на огонь, добавить 0,5 ч. л. крахмала, разведённого в воде, и прокипятить минуту. И снова остудить.\n## Меренга\nДуховку разогреть до **140 °C**. Противень примерно **30×40 см** застелить калькой.\nБелки комнатной температуры взбивать миксером на средней скорости около 2–3 минут. Затем медленно добавить сахарную пудру (250 г), постепенно увеличивая скорость миксера. Взбивать около 5 минут **до плотных пиков**.\nВвести лимонный сок (**1 ст. л.**) и кукурузный крахмал (2 ст. л.). Взбивать ещё минуту.\nРаспределить массу на кальку ровным слоем — на весь противень, толщиной около **1–1,5 см**. Разровнять лопаткой.\n**Важно:** если вы увеличиваете количество порций, учтите, что меренга распределяется тонким слоем на противне 30×40 см. Для большего объёма потребуется **несколько противней** или выпекать поочерёдно — физически на одном противне больший объём не поместится.\nВыпекать 30–40 минут при 140 °C на среднем уровне, **первые 20 минут дверцу не открывать** — иначе меренга осядет. Готово, если палец при надавливании не проваливается, а поверхность пружинит.\n## Сборка меренги\nДостать противень из духовки, дать меренге 1–2 минуты остыть. Накрыть вторым листом кальки, **быстро перевернуть**. Аккуратно снять верхнюю кальку — ту, на которой пекли, — **пока меренга ещё тёплая**, иначе прилипнет. Оставить меренгу остывать прямо на кальке.\n## Крем\nТворожный сыр заранее достать из холодильника — он должен быть **комнатной температуры**, иначе будут комки. Смешать миксером творожный сыр (400 г) и сахарную пудру (50 г) до однородности.\n## Финальная сборка\nРазвернуть остывшую меренгу, снять кальку. Выложить творожный крем и равномерно распределить лопаткой, **оставляя по 2–3 см от краёв**.\nНа крем выложить ягодное конфи полосками по всей поверхности — **всё количество**. От краёв отступить 2–3 см, чтобы при сворачивании конфи не вытекло.\nСвернуть рулет, помогая себе калькой (движения должны быть плавными). *Даже если меренга немного надломилась — не страшно!*\nУбрать в холодильник **минимум на 2–3 часа**, лучше на ночь — рулет должен стабилизироваться, иначе при нарезке развалится.\nПодавать нарезанным порционно, украсив по желанию.\n## Украшение — варианты\nРулет уже самодостаточен, но для праздничного стола можно добавить акцент. Выбирайте по тому, что есть под рукой — **специально докупать ничего не обязательно**.\n1. **Мандарины** (самый новогодний вариант). 1–2 мандарина очистить, разделить на дольки, обсушить на бумажном полотенце. Выложить 3–5 долек по верху рулета. По желанию — посыпать тонкой цедрой мандарина (только оранжевую часть, без белого — она горчит).\n2. **Свежие ягоды.** Если под рукой есть свежая малина, клубника или смородина — достаточно 5–6 штук, разложить по верху. Если ягоды замороженные — разморозить 3–4 штуки, обсушить на полотенце, чтобы не текли.\n3. **Тёртый шоколад или шоколадные полоски.** 20–30 г тёмного шоколада натереть на крупной тёрке и присыпать верх. Или растопить и нанести тонкие полоски-зигзаги ложкой.\n4. **Сахарная пудра.** Классика — густо присыпать весь рулет через ситечко. Выглядит как «снег», идеально для Нового года. Подходит к любому другому украшению как финальный штрих.\n5. **Какао-порошок.** Тонким слоем через ситечко — даёт «благородный» вид и лёгкую горчинку, хорошо сочетается с творожным кремом.\n6. **Орехи.** Грецкие или миндаль — крупно порубить и присыпать верх. Если орехи уже есть на праздничном столе (а на Новый год они часто бывают) — ничего покупать не нужно.\n7. **Мята.** 2–3 свежих листика для зелёного акцента. Красиво с мандаринами и ягодами.\n**Совет.** Украшать лучше **перед подачей**, а не перед холодильником — мандарин и мята за ночь заветрятся. Сначала рулет стабилизируется в холодильнике, потом достаём, украшаем — и на стол.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_tvnz2o",
+            "amount": 165,
+            "unit": "мл",
+            "group": "Меренга"
+          },
+          {
+            "productId": "p_1794936726475_5heh74",
+            "amount": 250,
+            "unit": "г",
+            "group": "Меренга"
+          },
+          {
+            "productId": "p_1794936726475_6fm2b5",
+            "amount": 1,
+            "unit": "ст.л.",
+            "group": "Меренга"
+          },
+          {
+            "productId": "p_1794936726475_9l3ay9",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": "Меренга"
+          },
+          {
+            "productId": "p_1794936726475_uj3ncv",
+            "amount": 400,
+            "unit": "г",
+            "group": "Крем"
+          },
+          {
+            "productId": "p_1794936726475_5heh74",
+            "amount": 50,
+            "unit": "г",
+            "group": "Крем"
+          },
+          {
+            "productId": "p_1794936726475_b7a2g9",
+            "amount": 250,
+            "unit": "г",
+            "group": "Ягодное конфи"
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 50,
+            "unit": "г",
+            "group": "Ягодное конфи"
+          },
+          {
+            "productId": "p_1794936726475_9l3ay9",
+            "amount": 1,
+            "unit": "ст.л.",
+            "group": "Ягодное конфи"
+          },
+          {
+            "productId": "p_1794936726475_ipk0rv",
+            "amount": 1.5,
+            "unit": "ст.л.",
+            "group": "Ягодное конфи"
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_wiurnd",
+        "name": "Салат Королевский с курицей",
+        "category": "Салаты",
+        "whenToCook": "eve",
+        "photoUrl": "https://sun9-52.vkuserphoto.ru/s/v1/ig2/NPa7VpYz4gwfSbm6K8MfSVgSAp8WVfXy2Qj4BTpfNl9TqtDf3YYTVJZ5c6oOpzqHGqxPb_-t_6muEXxOEaL9HlUx.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=ovbdmQXJ3gDa-awDiJiKs6nwniHrPjVaCCQWNBW_F_g&cs=540x0",
+        "servings": 12,
+        "limitServings": true,
+        "servingsMultiplicity": 3,
+        "recipe": "Салат выкладывается слоями в салатник или на плоское блюдо с бортиками. Каждый слой слегка приминать ложкой — так салат держит форму и не разваливается при нарезке. Майонез идёт тонким слоем, не «в луже», иначе салат поплывёт.\n## Подготовка заранее\nВсё, что нужно приготовить до сборки, делаем заранее — так салат собирается быстро и без суеты.\n**Куриная грудка.** Отварить до готовности — 20–25 минут в подсоленной воде. Остудить прямо в бульоне (так останется сочнее), затем нарезать мелкими кубиками.\n**Яйца.** Варить 10 минут после закипания, сразу переложить в холодную воду — так легче чистятся. Потереть на крупной тёрке или мелко порезать.\n**Шампиньоны с луком.** Лук нарезать мелкими кубиками, грибы — пластинками. Сначала обжарить лук до прозрачности, затем добавить грибы, посолить и жарить до золотистого цвета и полного испарения жидкости. Остудить — горячие грибы не выкладываем, иначе майонез потечёт.\n**Грецкие орехи.** Промыть холодной водой — на них бывает пыль и горечь. Разложить на противне тонким слоем и подсушить в духовке при 150 °C около 10–15 минут, пока не появится ореховый аромат. Следить, чтобы не подгорели — от этого они горчат. Остудить, затем порубить ножом — не в крошку, а кусочками, чтобы чувствовались в салате. Часть оставить для верхнего слоя.\n**Сыр.** Потереть на крупной тёрке заранее — перед сборкой не до него.\n**Чеснок.** Пропустить через пресс, смешать с майонезом для куриного слоя.\n## Сборка слоями\n**1 слой — шампиньоны с луком.** Выложить первым слоем, разровнять.\n**2 слой — яйца.** Выложить на грибы, примять. Смазать тонким слоем майонеза.\n**3 слой — сыр.** Выложить поверх майонеза, разровнять. По желанию — смазать майонезом и здесь тоже, тогда орехи лучше держатся.\n**4 слой — грецкие орехи.** Выложить ровным слоем.\n**5 слой — куриная грудка.** Курицу с чесночным майонезом выложить последним слоем, разровнять.\n## Украшение\nСверху присыпать оставшимися грецкими орехами. По желанию — веточка петрушки или укропа.\n## Совет\nСалату нужно время, чтобы пропитаться — накройте и уберите в холодильник минимум на 2–3 часа, лучше на ночь. Если делаете заранее, украшение орехами добавляйте прямо перед подачей — иначе они размокнут и потеряют хруст.\n**Порядок слоёв не переставляйте.** Он собран так, чтобы грибы не размякли под майонезом, а чеснок с курицей отдавали аромат всему салату сверху вниз.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_hokrvk",
+            "amount": 250,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_don1sx",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 3,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_si8s26",
+            "amount": 200,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_v5tpqb",
+            "amount": 100,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_hpf77x",
+            "amount": 500,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_zmtyxd",
+            "amount": 3,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_2lrepn",
+            "amount": 200,
+            "unit": "г",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_j25ve1",
+        "name": "Салат Боярский с форелью",
+        "category": "Салаты",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-2.vkuserphoto.ru/s/v1/ig2/hCuhoJy2_CNDkIkYpoaJnTAox_K5Jb9tSkxM0lpu98IinKa03uushEbfh2GXWgjSq7YoejGRYYz001Kn-Rc6xYZk.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=QqrcLVLkb3Q-RHxfVI-yjjje-IKffd-ydT_eXB72HPw&cs=2560x0",
+        "servings": 8,
+        "limitServings": true,
+        "servingsMultiplicity": 4,
+        "recipe": "Салат лучше собирать прямо перед подачей — так огурец не даст лишнего сока, а текстура останется идеальной. Если готовите заранее, просто подготовьте продукты и смешайте всё в последний момент.\n## Подготовка заранее\nВсё, что нужно, делаем до смешивания, чтобы не суетиться.\n**Яйца.** Варить 8–9 минут с момента закипания, сразу переложить в холодную воду — так легче чистятся.\n**Сыр.** Предварительно убрать в морозилку на 10–15 минут. Охлаждённый колбасный копчёный сыр станет плотнее и будет резаться аккуратным кубиком, а не размазываться по ножу.\n**Огурцы и форель.** Огурцы помыть и обсушить бумажным полотенцем, чтобы лишняя вода не попала в салат. Форель достать из упаковки.\n## Нарезка и сборка\n**Нарезка.** Форель, огурцы, яйца и охлаждённый сыр нарезать **мелким кубиком** (примерно 0,5–0,7 см).\n**Смешивание.** Сложить все ингредиенты в глубокую миску.\n**Заправка.** Добавить майонез, начиная с **половины количества**, и аккуратно перемешать. Попробуйте на вкус: если салат кажется суховатым — добавьте ещё немного. Помните, что форель и копчёный сыр сами по себе достаточно жирные и солёные, поэтому важно не переборщить.\n## Украшение\nСверху можно выложить несколько тонких слайсов свежего огурца или веточку зелени.\n## Совет\nЗаправляйте салат непосредственно перед подачей. Если делаете заранее, нарежьте ингредиенты и храните их в холодильнике отдельно (каждый в своей ёмкости), а смешайте с майонезом прямо перед приходом гостей. Иначе огурец пустит сок, и салат «поплывёт».",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_yblmxp",
+            "amount": 200,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_jwy9bq",
+            "amount": 3,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_gr3ba3",
+            "amount": 100,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_2lrepn",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_hincdj",
+        "name": "Запеченные бутерброды с беконом",
+        "category": "Закуски",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/0-8y881snkf3LxHKKsKAaRJ8O8Q8e9d-2pmkaAGqTTwlZ3eM44z7aqDi9T9ZhwM7y7yD6X2DkotUytJg1TwAqSBu.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=4w54LIrz1dXJN1sxBAxRaRZp7hB-CduxscrOWCgJmRk&cs=2560x0",
+        "servings": 8,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Это отличная горячая закуска, которую можно подготовить заранее, а перед застольем только обжарить.\n## Подготовка\nВ подсолнечное масло добавить мелко нарезанный **укроп** и потереть **чеснок** (через пресс или на мелкой терке).\n**Тостовый хлеб** и ломтики **плавленого сыра** разрезать на 4 части.\n**Помидор** порезать пополам, а затем каждую половинку на тонкие **слайсы**.\nКаждый кусочек хлеба смазать **чесночно-укропным маслом**, положить четвертинку **плавленого сыра** и **слайс помидора**.\nАккуратно **обернуть беконом** (по 1 ломтику на каждый бутерброд, если ломтик слишком длинный — разрежьте его вдоль).\n*Это можно подготовить заранее и хранить в холодильнике до момента жарки.*\n## Обжарка и подача\nПеред подачей бутерброды обжарить на разогретой **сухой сковороде** с двух сторон до золотистой корочки.\nВкусно и горячими, и чуть остывшими!\n## Совет по выбору бекона\nПри покупке внимательно смотрите на упаковку: ломтики должны быть **цельными, плотными и не просвечивать**. Слишком тонкий или рыхлый бекон при обжарке развалится и потечёт. В прозрачной упаковке это хорошо видно — выбирайте тот, что выглядит \"плотненьким\".",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_lohm84",
+            "amount": 4,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_i2ma4g",
+            "amount": 300,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_33hsjg",
+            "amount": 4,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_75m8y9",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_wpz0ib",
+            "amount": 40,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_zmtyxd",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_q4vrxs",
+            "amount": 5,
+            "unit": "г",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_xd825r",
+        "name": "Карбонад, запеченный в фольге",
+        "category": "Закуски",
+        "whenToCook": "eve",
+        "photoUrl": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/LS-Yl0EkjI3LeaCR4JC2A5_CsOm9kG2y7SHYxeQmpyzug34Akf6PytewUBxpiNOZGxvlz3zF9mL6ybT4YuWyiPJl.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=SjbrkGKsKWGb1sAZAgjBOsPhkWW79C14nBHsPPLG9mk&cs=2560x0",
+        "servings": 12,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Это отличная альтернатива магазинной колбасе для праздничного стола. Мясо получается невероятно сочным и ароматным. Начинать готовить лучше всего с утра, чтобы за ночь оно как следует остыло прямо в духовке и пропиталось собственными соками.\n## Утро: маринование\nМясо обтереть **солью** (примерно 1 ч. л. без горки), **горчицей** и свежемолотым **перцем** из мельницы. Количество специй в ингредиентах указано примерно — ориентируйтесь на свой вкус.\nЗавернуть мясо в **2 слоя фольги**. Важно: слой жира на куске должен оставаться **сверху**, так мясо получится сочнее и не пересохнет.\nУбрать мясо в холодильник мариноваться до вечера.\n## Вечер: запекание\nРазогреть духовку до **180 °C**. Положить мясо в фольге и выпекать **50–60 минут**.\n**Важный расчет:** время выпечки напрямую зависит от веса куска. Ориентир — **1 кг = 1 час**. Но лучше запекать чуть меньше, чтобы мясо гарантированно осталось сочным.\nКогда время выйдет, **выключить духовку, но мясо не доставать**. Оставить его остывать прямо в выключенной духовке **до утра**. Это самый важный секрет — мясо дойдёт до готовности, останется нежным и пустит меньше сока при нарезке.\n## Хранение и подача\nГотовое мясо **храним в холодильнике**, не снимая фольгу, чтобы оно не заветрилось и оставалось сочным.\nПеред подачей достать мясо, развернуть фольгу и порезать **тонкими ломтиками**. Подавать как холодную мясную нарезку. Это намного вкуснее любой колбасы!",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_60iwlv",
+            "amount": 1,
+            "unit": "кг",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_1forj2",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ob0zdo",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_2szr3b",
+        "name": "Блинчики с мясом",
+        "category": "Закуски",
+        "whenToCook": "eve",
+        "photoUrl": "https://sun9-71.vkuserphoto.ru/s/v1/ig2/dZgYbzkCY7VIv8-Sc7Z71dTZNJ07A56J3iQCJ2R-Wwc9HzAbg61tLbeAZ6UsuKjxQVxBb64Y4nmE2mb6VT7YgZPn.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=3PMu_Id0GeCtW7vI6GqhsBkQ7iEe9amGbPQACeSSMKo&cs=2560x0",
+        "servings": 14,
+        "limitServings": true,
+        "servingsMultiplicity": 14,
+        "recipe": "Домашние блинчики с мясной начинкой — сытная и проверенная закуска, которая отлично смотрится на праздничном столе. Блины выпекаются тонкими и обжариваются только с одной стороны, чтобы начинка хорошо держалась и блин не пересыхал. В одной порции — **2 блинчика**. В рецептуре указано такое количество ингредиентов, чтобы ничего не осталось. Вы можете взять меньшее количество фарша, если берете упаковку, тогда останутся пустые блины. В них можно будет завернуть другую начинку или съесть так.\n## Подготовка\nЗаранее достать из холодильника яйца и молоко — они должны быть **комнатной температуры**, так тесто получится более однородным.\n## Блины\nВ глубокой миске смешать **муку**, **сахар** и **соль**. Добавить **яйца** и часть **молока**, размешать венчиком до однородности, чтобы не было комков. Влить оставшееся молоко и перемешать. В конце тонкой струйкой влить **кипяток**, постоянно помешивая — тесто станет более эластичным.\nДобавить **подсолнечное масло** и перемешать.\nДать тесту постоять 10–15 минут.\nРазогреть сковороду, смазать маслом. Наливать тесто тонким слоем и обжаривать **только с одной стороны** — до золотистого цвета. Снимать и складывать на тарелку обжаренной стороной вверх.\n## Начинка\nОбжарить **фарш**, посолить по вкусу и жарить до готовности, разбивая комки. Переложить в глубокую тарелку. Лук нарезать мелкими кубиками и обжарить до прозрачности. Смешать с фаршем. Готовую начинку остудить и попробовать на соль.\n## Сборка\nНа обжаренную сторону блина ближе к себе выложить **столовую ложку начинки** (примерно 20 г). Подвернуть край снизу, затем с боковых сторон и закрутить рулетиком.\n**Важно:** необжаренная сторона блина остаётся снаружи — именно её мы будем обжаривать при разогреве, чтобы блинчик стал румяным и хрустящим.\n## Хранение и подача\nГотовые блинчики можно хранить в холодильнике **2–3 дня** или заморозить. Перед подачей разогреть на сковороде с небольшим количеством сливочного масла до румяной корочки.\n**Для новогоднего завтрака:** достать блинчики из морозилки на ночь, переложить в холодильник, а утром обжарить — получится быстрый и сытный завтрак.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_1j4kt0",
+            "amount": 300,
+            "unit": "г",
+            "group": "Блины"
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": "Блины"
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": "Блины"
+          },
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 3,
+            "unit": "шт",
+            "group": "Блины"
+          },
+          {
+            "productId": "p2",
+            "amount": 800,
+            "unit": "мл",
+            "group": "Блины"
+          },
+          {
+            "productId": "p_1794936726476_rsw91i",
+            "amount": 200,
+            "unit": "мл",
+            "group": "Блины"
+          },
+          {
+            "productId": "p_1794936726476_t1thwf",
+            "amount": 640,
+            "unit": "г",
+            "group": "Начинка"
+          },
+          {
+            "productId": "p_1794936726475_don1sx",
+            "amount": 140,
+            "unit": "г",
+            "group": "Начинка"
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "г",
+            "group": "Начинка"
+          },
+          {
+            "productId": "p_1794936726475_wpz0ib",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": "Блины"
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_mtgipb",
+        "name": "Ролы с красной рыбой",
+        "category": "Закуски",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-70.vkuserphoto.ru/s/v1/ig2/jeLYGEYfFaQARsu3uS_ykixgSsA1YD5_qiNXF5_N1SWPvmwBdcy0UER9pJk2CiJEYxWMwYDyQYQCe3iBTyFgp4wr.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&cs=2560x0",
+        "servings": 8,
+        "limitServings": true,
+        "servingsMultiplicity": 4,
+        "recipe": "Лёгкая и нарядная закуска, которая готовится за 15 минут и отлично смотрится на праздничном столе. Главное — дать роллам немного постоять в холодильнике, чтобы они держали форму при нарезке. В одной порции — **3 кусочка**.\n## Подготовка\nТворожный сыр достать из холодильника заранее — он должен быть **комнатной температуры**, так его легче распределять по лепёшке.\n**По желанию** в творожный сыр можно добавить мелко нарезанную зелень (укроп или петрушку) — вкус станет ярче. Если зелени нет, можно обойтись и без неё. Также подойдёт уже готовый творожный сыр с зеленью.\n## Сборка\nЛепёшку (тортилью) смазать тонким слоем **творожного сыра** (примерно 2 ст. л. на штуку), равномерно распределить по всей поверхности.\nСверху выложить полоски **слабосолёной форели** — примерно по 25 г на лепёшку.\nОгурец натереть на крупной тёрке, слегка отжать от лишнего сока и рассыпать по поверхности.\nАккуратно свернуть лепёшку в плотный рулет.\n## Охлаждение и нарезка\nУбрать рулеты в холодильник **минимум на 30 минут** — так они станут плотнее и будут аккуратнее резаться.\nПеред подачей достать и нарезать на кусочки шириной примерно **2–3 см** (с одной тортильи получается 6 кусочков). Выложить на блюдо срезом вверх.\n## Совет\nЕсли делаете заранее, храните рулеты в холодильнике, не нарезая, и нарезайте прямо перед подачей — так кусочки не подсохнут и будут выглядеть свежими.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_1trrri",
+            "amount": 4,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_uj3ncv",
+            "amount": 100,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_yblmxp",
+            "amount": 200,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_jwy9bq",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_54wew8",
+        "name": "Салат Графский со свёклой и брынзой",
+        "category": "Салаты",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-51.vkuserphoto.ru/s/v1/ig2/Kb-Pi2PW9rU2dZL9vbByV1_8bBlwCQm7Ujd6gLVW5NlBhqpxJ2aNIZ9J87IDFVLH1V9ho2FTWX-J_EgQBHAt4R11uusf4A.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=AQznkQBG97JCBnLt6_ZNZ2wUBh6kEbkiH-XLmqP04JQ&cs=2560x0",
+        "servings": 6,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Яркий, контрастный салат, который отлично смотрится на новогоднем столе: сладкая свёкла, солёная брынза и хрустящие орехи. Готовится легко, а свёклу можно запечь заранее — тогда на сборку уйдёт 10 минут.\n## Подготовка свёклы\nСвёклу помыть, завернуть каждую в фольгу и запечь в духовке при **200 °C** около 50–60 минут (зависит от размера). Готовность проверить ножом — он должен входить мягко. \n**Важно:** запекать, а не варить — так свёкла сохраняет сладость, цвет и не становится водянистой.\nГотовую свёклу остудить, очистить и нарезать **крупными кубиками** или тонкими ломтиками — как больше нравится.\n## Подготовка орехов\nГрецкие орехи подсушить на сухой сковороде **2–3 минуты** на среднем огне, пока не появится аромат. Следить, чтобы не подгорели — они быстро горчат. Крупно порубить ножом.\n## Сборка\nНа блюдо выложить **рукколу** (если используете), сверху — свёклу.\nБрынзу раскрошить руками или нарезать кубиками и распределить по свёкле.\nПосыпать орехами.\nПолить **оливковым маслом** и **соком лимона**. Посолить по вкусу — но осторожно, брынза сама по себе солёная.\n## Совет\nСалат лучше собирать прямо перед подачей — свёкла даёт сок, и руккола может «поплыть». Если готовите заранее, храните компоненты отдельно: свёклу, брынзу, орехи и зелень — каждый в своей ёмкости, а соединяйте прямо перед приходом гостей.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_87na4s",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_21gw2k",
+            "amount": 200,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_xr4kex",
+            "amount": 50,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_v5tpqb",
+            "amount": 50,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_51qe59",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_6fm2b5",
+            "amount": 1,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "г",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_iwpomp",
+        "name": "Салат А-ля Греческий овощной",
+        "category": "Салаты",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-37.vkuserphoto.ru/s/v1/ig2/xiNNLUI-pHzk45ccCZ40kekDbEsgsghcHcGMSvFJS9KrKKYmAlqePo9zkRYfy-z6i-Jzx15pgD3hzl0dS5foVquj.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&cs=2560x0",
+        "servings": 4,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Простой, свежий и очень лёгкий салат, который отлично дополняет любой праздничный стол. Главный секрет — крупная нарезка овощей и ароматное оливковое масло.\n## Подготовка\nОгурец нарезать **крупными кубиками** (или толстыми полукольцами).\nБолгарский перец очистить от семян и нарезать **крупной соломкой**.\nПомидоры черри (12 штук) — оставить **целыми**, а если они крупные — разрезать пополам.\nМоцареллу в шариках (если крупная) разрезать на 2 или 4 части. Если шарики мелкие — оставить целыми.\n## Сборка\nСложить овощи и моцареллу в глубокую миску.\nЗаправить **оливковым маслом** и посолить по вкусу. \nВажный нюанс: моцарелла, в отличие от классической феты, почти не солёная, поэтому пробуйте и солите смелее, чем обычно.\nАккуратно перемешать.\n## Совет\nКлассический греческий салат делают с фетой (или брынзой) и маслинами. Но с моцареллой он получается более нежным и мягким на вкус — это отличная альтернатива, особенно для тех, кто не любит слишком соленые сыры.\nДля настоящего греческого аромата обязательно добавьте щепотку **сушеного орегано** (душицы) — прямо в салат или сверху при подаче. \nЕсли любите, можно добавить горсть маслин — они отлично дополнят вкус.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_jwy9bq",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_mpe9v5",
+            "amount": 12,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_3pjv5y",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_zvecpg",
+            "amount": 125,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_51qe59",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "г",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_ztzf20",
+        "name": "Красный бархат",
+        "category": "Десерты",
+        "whenToCook": "eve",
+        "photoUrl": "https://sun9-4.vkuserphoto.ru/s/v1/ig2/0Ew5KRgTsdUKHXrwsb72S42dIkAquNECwf2Vu8tUxeY3fTDE5DiiPv09tPoj3N9nbgiPJOK539gLtwt2jAIgRWP1VlHicw.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=3nkXUPOcImdK7mSfjnTgkfPHcXtp47SZ80o3O4wUrvU&cs=2560x0",
+        "servings": 12,
+        "limitServings": true,
+        "servingsMultiplicity": 4,
+        "recipe": "## Подготовка\nФорму диаметром 20 см смазать **сливочным маслом** и присыпать **мукой**, стряхнуть излишки. Это обязательно, чтобы бисквит поднялся по стенкам и не прилип.\nДуховку разогреть до 170 °C.\n\n## Тесто (Бисквит 1)\nВ глубокой миске смешать лопаткой сухие ингредиенты: **муку**, **сахар**, **какао**, **соду** и **разрыхлитель**.\nДобавить **яйца**, **растительное масло** и **кефир**. Взбить миксером до однородной пышной массы (около 2–3 минут).\nДобавить **красный краситель** и взбивать ещё пару минут до равномерного яркого цвета.\nОставить тесто отдохнуть на 20 минут.\n\n## Выпечка коржей\nВылить тесто в подготовленную форму и отправить в духовку при 170 °C примерно на 40 минут. Проверить зубочисткой — она должна выходить сухой.\n**Пока печется первый корж**, не теряя времени, замешать тесто для второго коржа точно по такой же схеме (в отдельной посуде или в освободившейся, пока первый печется).\nДостать первый корж, дать ему немного остыть прямо в форме (5–10 минут). Затем аккуратно переложить на решетку. Форму помыть, снова смазать маслом и присыпать мукой.\nВылить второе тесто и выпекать так же при 170 °C около 40 минут. Готовым коржам дать полностью остыть.\nКрая коржей могут получиться коричневыми — это нормально для красного бархата. Мякиш при этом остаётся красным.\n\n## Крем\nВ холодные **сливки 33%** добавить **сахарную пудру** и **ванилин**. Взбить миксером до устойчивых пиков.\nДобавить **маскарпоне** комнатной температуры — не взбивайте слишком долго, чтобы крем не расслоился.\n**Важно:** этого количества крема хватает на прослойку и полную обмазку торта. Если хотите дополнительно украсить верх розочками из кондитерского мешка — увеличьте порцию крема (например, в 1,5 раза) или замешайте вторую порцию, пока торт пропитывается в холодильнике.\n\n## Сборка и украшение\nУ остывших коржей срезать верхнюю «макушку» — она пойдёт на обсыпку. Разрезать каждый корж вдоль пополам, чтобы получилось 4 тонких пласта.\nЩедро промазать каждый пласт кремом и собрать торт. Полностью обмазать кремом верх и бока — без просветов.\nСрезанные «макушки»  натереть на **крупной тёрке**.\nОбвалять бока торта в крошке **рукой**, прижимая её к крему. Верх можно украсить кремом из кондитерского мешка (розочки) и, по желанию, свежими ягодами.\n\n## Совет\nТорт лучше собрать за 3–4 часа до подачи и убрать в холодильник — коржи пропитаются кремом, и текстура станет ещё нежнее. Если крем кажется жидковатым при сборке, поставьте его на 15–20 минут в холодильник.\nОстались обрезки и крем? Не выбрасывайте — соберите десерт в стакане: слоями крошку от макушек и крем, сверху тёртая крошка или ягода. Уберите в холодильник на 1–2 часа. Получится дополнительный десерт к торту.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 2,
+            "unit": "шт",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726476_1j4kt0",
+            "amount": 200,
+            "unit": "г",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 175,
+            "unit": "г",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726476_e6np2j",
+            "amount": 0.5,
+            "unit": "ст.л.",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726475_wpz0ib",
+            "amount": 100,
+            "unit": "г",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726476_z6oam1",
+            "amount": 0.5,
+            "unit": "ч.л.",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726476_7s1dbp",
+            "amount": 1.5,
+            "unit": "ч.л.",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726476_nn2y7l",
+            "amount": 150,
+            "unit": "г",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726476_ii71i0",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": "Бисквит (1)"
+          },
+          {
+            "productId": "p_1794936726475_v7v6yf",
+            "amount": 2,
+            "unit": "шт",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726476_1j4kt0",
+            "amount": 200,
+            "unit": "г",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 175,
+            "unit": "г",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726476_e6np2j",
+            "amount": 0.5,
+            "unit": "ст.л.",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726475_wpz0ib",
+            "amount": 100,
+            "unit": "г",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726476_z6oam1",
+            "amount": 0.5,
+            "unit": "ч.л.",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726476_7s1dbp",
+            "amount": 1.5,
+            "unit": "ч.л.",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726476_nn2y7l",
+            "amount": 150,
+            "unit": "г",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726476_ii71i0",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": "Бисквит (2)"
+          },
+          {
+            "productId": "p_1794936726475_kiohtt",
+            "amount": 500,
+            "unit": "мл",
+            "group": "Крем"
+          },
+          {
+            "productId": "p_1794936726476_0wgxn2",
+            "amount": 250,
+            "unit": "г",
+            "group": "Крем"
+          },
+          {
+            "productId": "p_1794936726475_5heh74",
+            "amount": 150,
+            "unit": "г",
+            "group": "Крем"
+          },
+          {
+            "productId": "p_1794936726476_235o13",
+            "amount": 1,
+            "unit": "г",
+            "group": "Крем"
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_entnfs",
+        "name": "Наполеон",
+        "category": "Десерты",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/BtNhRyo8j79-pGsznQG7FHvtKoWAW1E_mVSnRtnazGzX4SHRccrOgUfztXU3Xt2uTY98pJsINMjqphRsX9L5CTyh.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=I23nQUuiPZYT3nXUjQDI51ZqsRlAYgqrSSomT709t0g&cs=2560x0",
+        "servings": 8,
+        "limitServings": true,
+        "servingsMultiplicity": 1,
+        "recipe": "Быстрый вариант любимого торта из готовых коржей. Главное — не передержать его в холодильнике, чтобы коржи остались хрустящими, а крем успел их слегка пропитать.\n## Подготовка\nЗаранее достать сливочное масло из холодильника, чтобы оно стало мягким (но не растаяло).\n## Крем\nМягкое сливочное масло взбить миксером до пышности. Продолжая взбивать, **постепенно** добавить сгущённое молоко. \n**Важно:** добавляйте сгущёнку не всю сразу, а по ложке, пробуя крем на вкус и следя за консистенцией. В банке 380 г, но может понадобиться меньше — всё зависит от того, насколько сладкий и густой крем вы любите. Остановитесь, когда крем станет достаточно сладким и будет хорошо держать форму.\nВзбивать до однородного гладкого крема. Если крем кажется жидковатым, уберите его на 15–20 минут в холодильник — он станет стабильнее.\n## Сборка\nПять коржей поочерёдно смазать кремом, складывая стопкой. Верхний корж тоже смазать кремом.\nШестой корж разломать на кусочки и измельчить в крошку (руками, скалкой или в блендере). Обсыпать торт крошкой сверху и с боков.\n## Пропитка (важный момент)\nУбрать торт в холодильник **на 2–4 часа** (можно на ночь, но не дольше 8–10 часов). Этого времени достаточно, чтобы коржи слегка пропитались кремом, но **остались хрустящими**. Не держите торт в холодильнике слишком долго — иначе коржи полностью размякнут и потеряют свою текстуру.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_55sfco",
+            "amount": 380,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_y3oplj",
+            "amount": 180,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_1fju8p",
+            "amount": 380,
+            "unit": "г",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_5ui5gp",
+        "name": "Курица с апельсинами на соляной подушке",
+        "category": "Горячее",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/GdfAyHTtwfts_tihckyXdYsvHmOz8EaH6a3IDt7oKbENBX3AaFg_eWR558SEYQNXhTMnSR_Y4MtqvzIAuiTszh8O.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=jKp90SqqXO6NFsLz_d-gLXEPO8r7P3g1BNZW1diN17g&cs=2560x0",
+        "servings": 8,
+        "limitServings": true,
+        "servingsMultiplicity": 1,
+        "recipe": "Праздничная курица, запечённая на соляной подушке с апельсинами и мятой. Соль создаёт равномерный прогрев и не даёт коже подгореть, а мясо берёт из неё ровно столько соли, сколько нужно. Апельсины и мята ароматизируют курицу изнутри. Готовится просто, но выглядит очень эффектно — особенно если разделывать прямо перед гостями.\n## Подготовка\nКурицу обсушить бумажными полотенцами — это важно, чтобы масло легло на кожу ровным слоем, а не смешалось с влагой.\nВ небольшой миске смешать **оливковое масло**, **кориандр**, **мускатный орех**, **перец** и **горчицу** до однородности.\nКожу не снимаем. Аккуратно пальцами отделяем кожу от мяса и смазываем смесью специй под ней — там, где получится. Снаружи тоже смазываем.\nАпельсины очистить и разделить на дольки. Мяту промыть и обсушить.\n## Фарширование\nНафаршировать курицу апельсинами и мятой — плотно, чтобы аромат пропитал мясо изнутри. Под кожу апельсины не кладём, чтобы кожа не порвалась.\n## Запекание\nНа противень насыпать соль слоем примерно **1 см** (по размеру курицы) — соль должна полностью покрывать дно. **Соль для подушки — не для еды**, после запекания её выбрасывают.\nВыложить курицу на соляную подушку спинкой вниз. Солить курицу дополнительно не нужно — она возьмёт соль с подушки.\nДуховку разогреть до **160 °C**. Время запекания — **из расчёта 1 кг = 1 час**. Для тушки 1,5 кг это около 1,5 часа, для 2 кг — 2 часа.\n## Подача\nДостать курицу и дать постоять 5–10 минут — соки распределятся по мясу, и оно останется сочным.\nПодавать эффектно: переложить на блюдо и **разделывать прямо перед гостями**. Мясо получается нежным, с лёгкой цитрусово-мятной ноткой.\n## Совет\nЕсли хочется более румяную корочку, за 10 минут до готовности поднимите температуру до **200 °C**. Дольше не держите — кожа начнёт подсыхать.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_cqypuo",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_qwghwv",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_jae8qc",
+            "amount": 15,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_51qe59",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726477_7i368f",
+            "amount": 0.5,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726477_45bix5",
+            "amount": 0.5,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ob0zdo",
+            "amount": 0.5,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_1forj2",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "кг",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135756_a4mlsu",
+        "name": "Мясо по-французски с грибами и ананасами",
+        "category": "Горячее",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-9.vkuserphoto.ru/s/v1/ig2/f_Q3LzKehAgfKf_0WNm2Ev6zo5HyWYgsrF5AZbn8Je7SSHS1sEOwRxn0ASR2L-mrwdTvtKcvogI84B6ASUkrourb.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=8hSDiv-dtA5kyiK6bko34JLAN8s-R0nJPFEkbm4qOTw&cs=2560x0",
+        "servings": 8,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Сытное и праздничное горячее — свинина, запечённая под слоем лука, шампиньонов и ананаса, с сырной шапочкой. Готовится просто, но на столе выглядит очень эффектно. Ананас даёт лёгкую сладость, грибы — насыщенность, а сырная корочка объединяет всё в одно целое.\n## Подготовка\nКарбонад нарезать порционными кусками толщиной примерно 1–1,5 см. Слегка отбить молотком — не в «блин», а чтобы куски стали одинаковой толщины и лучше промариновались.\nПосолить, поперчить, добавить паприку и тимьян. Оставить на 10–15 минут при комнатной температуре.\nЛук нарезать тонкими полукольцами и залить на 5–10 минут холодной водой с 1 ч. л. уксуса и щепоткой сахара — так уйдёт горечь и лишняя жёсткость. Если не хотите с уксусом — обжарьте лук до мягкости на сковороде.\nШампиньоны нарезать пластинками и обжарить на сковороде до золотистого цвета, чтобы выпарилась лишняя влага.\nАнанас (консервированные кольца) достать из сиропа и обсушить бумажным полотенцем. Каждое кольцо разрезать пополам.\n## Сборка\nПротивень застелить пергаментом или слегка смазать маслом. Выложить куски мяса на расстоянии друг от друга.\nНа каждый кусок выложить слой лука (предварительно отжатого от воды).\nСверху распределить обжаренные шампиньоны.\nНа грибы положить половинку кольца ананаса.\nЧеснок пропустить через пресс и смешать с майонезом. Смазать каждый кусок тонким слоем чесночного майонеза — не «шубой», а лёгким слоем, чтобы блюдо не поплыло.\nПосыпать тёртым сыром. Ананас обязательно должен быть под сыром, чтобы он не подгорел.\n## Запекание\nДуховку разогреть до 180 °C. Запекать **35–45 минут** — до готовности мяса и румяной сырной корочки.\nЕсли хочется более румяную корочку — за 5 минут до готовности поднимите температуру до 200 °C.\n## Подача\nПодавать сразу, полив соком с противня. Отлично с отварным картофелем, пюре или овощным салатом.\n## Совет\nВыбирайте карбонад с небольшими жировыми прослойками — так мясо останется сочным. Майонез можно заменить на сметану 15–20% — вкус будет мягче, а блюдо легче. Ананас берите консервированный в кольцах — он уже подготовлен и не даст лишнего сока, если его обсушить.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726475_60iwlv",
+            "amount": 1,
+            "unit": "кг",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_don1sx",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_hokrvk",
+            "amount": 300,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726477_zka37r",
+            "amount": 200,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_2lrepn",
+            "amount": 150,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_zmtyxd",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_si8s26",
+            "amount": 200,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_wpz0ib",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1.5,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ob0zdo",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_ojfe7k",
+            "amount": 1.5,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726477_y77avc",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1796032753566",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_x74ie4",
+            "amount": 1,
+            "unit": "г",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135757_spfmit",
+        "name": "Форель, запечённая под сырной шапочкой",
+        "category": "Горячее",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/efmQFfiDpW9BtleuBrmFod1yGakV3sskeacMsjT7mDiauF6EX2zJghdl2R6Asz6YLJRtwXnAVP5A_hHwc1pCpkLF.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=U8nvzk0oZiVwOibBXnI_m2yL4gq6QNqKM6nVKeKzfdQ&cs=2560x0",
+        "servings": 3,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Стейк форели под нежной сметанно-сырной шапочкой — праздничный и сочный вариант. Сметана делает корочку мягче, чем майонез, и не перебивает вкус рыбы. Главное — не передержать в духовке, чтобы форель осталась нежной.\n## Подготовка\nСтейки достать из холодильника за 15–20 минут до готовки — рыба должна быть комнатной температуры. Обсушить бумажным полотенцем.\nПротивень застелить пергаментом, слегка смазать маслом.\n## Подготовка стейков\nСтейки посолить и поперчить с двух сторон. Сбрызнуть лимонным соком.\nСмешать **сметану (2 ст. л.)** с мелко натёртым **сыром (40 г)** и мелко нарезанным **укропом**. Нанести на стейки тонким слоем — не «шубой», а лёгким слоем, чтобы рыба дышала.\nСверху положить по ломтику лимона.\n## Запекание\nДуховку разогреть до **190 °C**. Запекать **15–20 минут** в зависимости от толщины стейка (2 см — 15 минут, 3 см — 18–20 минут).\nЕсли хочется более румяную корочку — за 2 минуты до готовности включите режим гриля.\n## Подача\nПодавать сразу, полив соком с противня. Отлично с отварным картофелем или овощным салатом.\n## Совет\nСметану берите 15–20%, чтобы корочка не была слишком жирной. Сыр — нейтральный (российский, гауда). Если рыба тонкая (1,5 см), хватит 12–15 минут.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726477_81za37",
+            "amount": 400,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726477_dy8d0t",
+            "amount": 2,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_si8s26",
+            "amount": 40,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_q4vrxs",
+            "amount": 10,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726477_tk4qa0",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_y3oplj",
+            "amount": 20,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ob0zdo",
+            "amount": 1,
+            "unit": "г",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135757_kj5xwj",
+        "name": "Говядина с грибами в горшочке",
+        "category": "Горячее",
+        "whenToCook": "eve",
+        "photoUrl": "https://sun9-71.vkuserphoto.ru/s/v1/ig2/8UeWL3w3IpqRbm9UxTrMN-JdZ0S0W_Z2roWVSaOAzikq7tl6fjnRCHg4319v6hz3XzjzZvOMX2XIYS-FSDuYIftC.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&cs=2560x0",
+        "servings": 4,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Сытное и ароматное горячее в горшочках — говядина, томлённая с грибами, луком и сырной корочкой. Готовится просто, но требует времени. Зато результат — нежное, сочное блюдо, которое отлично смотрится на праздничном столе.\n## Подготовка\nГовядину нарезать небольшими кусочками (примерно 2–3 см). Посолить, поперчить, добавить лук, нарезанный мелкими кубиками. Перемешать, накрыть и убрать в холодильник **мариноваться на ночь** (минимум на 4–6 часов).\n**Почему это важно:** маринование с луком и солью размягчает волокна говядины. Мясо становится мягче и быстрее доходит до готовности в горшочке.\nШампиньоны помыть и нарезать пластинками. Сыр натереть на крупной тёрке.\n## Сборка\nДостать мясо из холодильника за 30–40 минут до готовки — оно должно стать комнатной температуры. Это важно, иначе горшочки будут нагреваться неравномерно.\nНа дно каждого горшочка выложить слой мяса с луком.\nСверху — слой грибов (примерно по 3–4 штуки на горшочек).\nСнова слой мяса, затем грибы. Слегка смазать майонезом (по 0,5–1 ст. л. на горшочек).\nЗалить горшочки водой примерно **на 2/3** (не до краёв, иначе при кипении будет выплёскиваться).\n## Запекание\nДуховку разогреть до **180–190 °C**. Горшочки поставить на противень и отправить в духовку.\nТушить **1,5–2 часа** — до мягкости мяса. Вода должна слегка кипеть. Если она выкипает, можно аккуратно долить немного кипятка.\nЗа **7 минут** до готовности открыть горшочки, посыпать тёртым сыром и вернуть в духовку, чтобы сыр расплавился.\n## Хранение и подача (если готовите заранее)\nТак как блюдо отлично переносит заморозку и хранение, его удобно приготовить **накануне**. Остудите готовые горшочки и уберите в холодильник (можно прямо в них, под крышкой).\nВ день праздника разогрейте их в духовке при 180 °C около 20–30 минут или в микроволновке. Сыр лучше добавлять в самом конце при разогреве, чтобы он снова расплавился и не подгорел.\n## Совет\nЕсли говядина попадётся жёсткой, увеличьте время тушения до 2,5 часов — мясо должно легко разваливаться вилкой. Для горшочка лучше брать нежную часть: толстый край, лопатку без жил или вырезку. Майонез можно заменить на сметану 15–20% — вкус будет мягче. Вместо воды можно использовать бульон — будет ещё ароматнее.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726477_zps8uh",
+            "amount": 600,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_hokrvk",
+            "amount": 300,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_don1sx",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_2lrepn",
+            "amount": 50,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_si8s26",
+            "amount": 150,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ipk0rv",
+            "amount": 500,
+            "unit": "мл",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ob0zdo",
+            "amount": 0.5,
+            "unit": "ч.л.",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135757_e4hr6z",
+        "name": "Картофельное пюре",
+        "category": "Гарниры",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-53.vkuserphoto.ru/s/v1/ig2/7fxvjR4bi0CySOiJcwEhbqLNrhpzQmQDpTIXqlTCikJR4nTMtRzkE8Ny97uGY5jIKI2s5a81nGABuL3r73Lv4MeA.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=6FHZoJjd7m6y0EDqV5cWzkO8uIAWYI1VtLRpBjRQpZw&cs=2560x0",
+        "servings": 6,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Классическое картофельное пюре — универсальный гарнир к любому горячему. Главное — не переусердствовать с перемешиванием и добавлять молоко горячим, тогда пюре получится гладким и нежным, без комков.\n## Подготовка\nКартофель очистить, нарезать крупными кусками примерно одинакового размера, чтобы сварился равномерно. Залить холодной водой так, чтобы она покрывала картофель на 2–3 см.\n## Варка\nПоставить на огонь, довести до кипения, посолить. Варить на среднем огне **20–25 минут** — до мягкости, когда нож легко входит. Слить воду, но оставить немного отвара на случай, если пюре покажется суховатым.\n## Пюре\nМолоко подогреть (не кипятить). Горячий картофель растолочь толкушкой или пропустить через пресс до однородности.\nДобавить **сливочное масло** комнатной температуры и горячее молоко. Перемешать венчиком или лопаткой до гладкости. Если пюре кажется густоватым — добавьте немного горячего картофельного отвара.\n**Важно:** не перемешивайте пюре слишком долго — от этого оно может стать клейким.\n## Совет\nПодавать сразу, пока тёплое. Если пюре остыло, разогрейте на медленном огне, добавив немного молока, и перемешайте.\n## Лайфхак для тех, у кого есть миксер\nЕсли у вас есть миксер, можно сделать пюре быстрее и глаже. Порядок такой: сразу после варки, пока картофель горячий, начать взбивать его миксером на **средней скорости** 30–60 секунд — без молока. Затем добавить **масло** и продолжить взбивать ещё пару секунд. В конце тонкой струйкой влить **горячее молоко**, взбивая на низкой скорости, пока не получится нужная консистенция.\n**Почему это работает:** масло обволакивает частицы крахмала и не даёт им склеиться, а молоко, добавленное в конце, просто доводит пюре до нужной гладкости. Главное — не взбивать долго и не добавлять молоко в самом начале, иначе пюре может стать тягучим.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_qff565",
+            "amount": 1,
+            "unit": "кг",
+            "group": ""
+          },
+          {
+            "productId": "p2",
+            "amount": 150,
+            "unit": "мл",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_y3oplj",
+            "amount": 50,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135757_1446rz",
+        "name": "Картофель по деревенски",
+        "category": "Гарниры",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/HiBL6Lh25neKmMB8y9ZILCL5BxdWniRLEqAQMffqwufrW7AI0M4bv51tFoUZTREIbMgeitknyu5OOY6-fcQwOI4V.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&cs=2560x0",
+        "servings": 6,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Ароматный картофель дольками с хрустящей корочкой — отличный гарнир к мясу, курице или рыбе. Готовится просто, а выглядит очень празднично. Главный секрет — сначала высокая температура для корочки, потом пониже, чтобы картофель равномерно пропёкся внутри.\n## Подготовка\nКартофель помыть (кожуру можно оставить, если она тонкая и чистая). Нарезать **дольками** — каждую картофелину на 4–6 частей, в зависимости от размера.\nДуховку разогреть до **220 °C**. Противень застелить пергаментом.\n## Специи и масло\nВ миске смешать **масло**, **паприку**, **розмарин**, **соль** и **перец**. Выложить картофель, тщательно перемешать руками, чтобы каждая долька покрылась маслом и специями.\n## Запекание\nВыложить картофель на противень в один слой, кожурой вниз (так корочка будет лучше). Поставить в духовку при **220 °C** на **10–15 минут** — за это время образуется румяная корочка.\nЗатем убавить температуру до **180–190 °C** и запекать ещё **20–25 минут** до мягкости внутри. За 10 минут до готовности можно перемешать лопаткой, чтобы дольки пропеклись равномерно.\n## Совет\nЕсли картофель крупный, увеличьте время запекания на 5–10 минут. Готовность проверяйте ножом — он должен легко входить. Подавать горячим, посыпав свежей зеленью, если есть.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_qff565",
+            "amount": 1,
+            "unit": "кг",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_wpz0ib",
+            "amount": 3,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_ojfe7k",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_6ict1y",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ob0zdo",
+            "amount": 0.5,
+            "unit": "ч.л.",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135757_6t321f",
+        "name": "Картофель отварной",
+        "category": "Гарниры",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/hhkunqnu-Ab7018RVi470cQP6LE3dZONI_sUNYozJcYACZyrtoLAdchGnt2VYh_v7pAqbU2AM7Yu-kzsAriOoksB.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2391x2391&from=bu&u=a6zv8geHKN6-PU_1dxYKvSHxPjAoYVNv5yHXJmh4Uxg&cs=2391x0",
+        "servings": 6,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Простой, но очень ароматный гарнир: отварной картофель с сливочным маслом, чесноком и свежим укропом. Готовится на плите, не занимает духовку.\n## Подготовка\nКартофель помыть и очистить. Крупные картофелины разрезать пополам или на 4 части, чтобы сварились равномерно.\nУкроп мелко нарезать. Чеснок пропустить через пресс или мелко порубить.\n## Варка\nКартофель залить холодной водой так, чтобы она покрывала его на 2–3 см. Довести до кипения, посолить. Варить **20–25 минут** до мягкости (нож должен легко входить). Слить воду.\n## Подача\nК горячему картофелю добавить **сливочное масло**, **чеснок** и **укроп**. Аккуратно перемешать, накрыть крышкой на 1–2 минуты, чтобы масло растопилось и ароматы соединились.\n## Совет\nЕсли картофель крупный, варите его целиком, а уже потом разрезайте — так он меньше разваривается. Подавать сразу, посыпав дополнительной зеленью.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_qff565",
+            "amount": 1,
+            "unit": "кг",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_y3oplj",
+            "amount": 30,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_q4vrxs",
+            "amount": 20,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_zmtyxd",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      },
+      {
+        "id": "d_1795939135757_u9amln",
+        "name": "Запеченные овощи",
+        "category": "Гарниры",
+        "whenToCook": "day",
+        "photoUrl": "https://sun9-56.vkuserphoto.ru/s/v1/ig2/kFzfd2V7F6RoMC8oTK8t-kA43NJuBILBzpVvR2YKsssf2rBKWfzGQMRDAopzfrgiSUjlgHRd3UVOrQEKoBGG2GA9.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2560x2560&from=bu&u=l4tqklrd0ov-qLMXb3_cS7M_yLAbtoASM_J7JR3rvII&cs=2560x0",
+        "servings": 8,
+        "limitServings": false,
+        "servingsMultiplicity": 1,
+        "recipe": "Лёгкий и яркий овощной гарнир, который отлично сочетается с мясом, птицей или рыбой. Готовится очень просто: нарезал, смешал, запекаешь.\n## Подготовка овощей\nМорковь нарезать **тонкими брусочками** (0,5 см толщиной). Перец болгарский — крупной соломкой. Лук — крупными полукольцами.\nБрокколи и цветную капусту разобрать на **крупные соцветия** (3–4 см). \n**Если капуста замороженная:** разморозьте её удобным способом (в микроволновке или в холодильнике) и **обязательно слейте лишнюю воду** (или обсушите бумажным полотенцем). Это важный момент, чтобы овощи запекались, а не тушились в собственном соку.\nДуховку разогреть до **200 °C**. Противень застелить пергаментом.\n## Смешивание и запекание\nВсе овощи выложить в большую миску. Добавить **масло**, **соль** и **перец**, перемешать руками, чтобы каждый кусочек покрылся маслом.\nВыложить овощи на противень в один слой. Запекать **25–30 минут** до мягкости и лёгкой румяной корочки. Через 15 минут аккуратно перемешать лопаткой, чтобы овощи пропеклись равномерно.\n## Совет\nЕсли овощи дали много сока, увеличьте температуру до **210 °C** на последние 5 минут — влага испарится быстрее. Противень не накрывайте фольгой, иначе овощи будут тушиться, а не запекаться.",
+        "ingredients": [
+          {
+            "productId": "p_1794936726476_34u8rd",
+            "amount": 3,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_3pjv5y",
+            "amount": 2,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_don1sx",
+            "amount": 1,
+            "unit": "шт",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_6wu4wk",
+            "amount": 300,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726476_g4qm2b",
+            "amount": 300,
+            "unit": "г",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_wpz0ib",
+            "amount": 3,
+            "unit": "ст.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_cdcn8v",
+            "amount": 1,
+            "unit": "ч.л.",
+            "group": ""
+          },
+          {
+            "productId": "p_1794936726475_ob0zdo",
+            "amount": 0.5,
+            "unit": "ч.л.",
+            "group": ""
+          }
+        ],
+        "autoKbzhu": true,
+        "kbzhu": null
+      }
+    ]
+  }
+];
+const DEFAULT_ACTIVE_SET_ID = "set1";
+// ===DATA_END===
+
+let state = {
+  menuSets: [], products: [], activeMenuSetId: null,
+  selections: {}, purchased: {},
+  productCategories: DEFAULT_PRODUCT_CATEGORIES.slice(),
+  dishCategories: DEFAULT_DISH_CATEGORIES.slice()
+};
+
+function loadState() {
+  const saved = localStorage.getItem('holidayMenuPlanner');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+      if (!state.productCategories) state.productCategories = DEFAULT_PRODUCT_CATEGORIES.slice();
+      if (!state.dishCategories) state.dishCategories = DEFAULT_DISH_CATEGORIES.slice();
+      if (!state.dishCategories.includes('Гарниры')) {
+        const hotIdx = state.dishCategories.indexOf('Горячее');
+        if (hotIdx !== -1) state.dishCategories.splice(hotIdx + 1, 0, 'Гарниры');
+        else state.dishCategories.push('Гарниры');
+      }
+      for (const p of state.products) {
+        if (p.soldAsWhole === undefined) p.soldAsWhole = false;
+        if (p.packAmount === undefined) p.packAmount = 0;
+        if (p.packPrice === undefined) p.packPrice = 0;
+      }
+      if (state.productCategories) {
+        state.productCategories = state.productCategories.map(c => c === 'Молочные' ? 'Молочные продукты' : c);
+        state.productCategories = [...new Set(state.productCategories)];
+      }
+      for (const p of state.products) if (p.category === 'Молочные') p.category = 'Молочные продукты';
+      for (const set of state.menuSets) for (const d of set.dishes) {
+        if (d.limitServings === undefined) d.limitServings = false;
+        if (d.servingsMultiplicity === undefined) d.servingsMultiplicity = 1;
+        if (d.whenToCook === undefined) d.whenToCook = null;
+        if (d.ingredients) for (const ing of d.ingredients) if (ing.group === undefined) ing.group = '';
+      }
+    } catch (e) { initDefaultState(); }
+  } else { initDefaultState(); }
+}
+function initDefaultState() {
+  state.menuSets = JSON.parse(JSON.stringify(DEFAULT_MENU_SETS));
+  state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  state.activeMenuSetId = DEFAULT_ACTIVE_SET_ID || (state.menuSets[0] && state.menuSets[0].id) || null;
+  state.selections = {}; state.purchased = {};
+  state.productCategories = DEFAULT_PRODUCT_CATEGORIES.slice();
+  state.dishCategories = DEFAULT_DISH_CATEGORIES.slice();
+  saveState();
+}
+function saveState() { localStorage.setItem('holidayMenuPlanner', JSON.stringify(state)); }
+
+function getAllDishCategories() {
+  const cats = [...state.dishCategories];
+  for (const set of state.menuSets) {
+    for (const d of set.dishes) {
+      if (d.category && !cats.includes(d.category)) cats.push(d.category);
+    }
+  }
+  return cats;
+}
+
+function getActiveSet() { return state.menuSets.find(s => s.id === state.activeMenuSetId); }
+function getProduct(id) { return state.products.find(p => p.id === id); }
+function getBaseUnit(p) { if (['г', 'кг'].includes(p.unit)) return 'г'; if (['мл', 'л'].includes(p.unit)) return 'мл'; return 'шт'; }
+function getWhenToCookLabel(v) { if (v === 'eve') return '🌙 Накануне'; if (v === 'day') return '🕐 В день праздника'; return ''; }
+function getWhenToCookShort(v) { if (v === 'eve') return 'накануне'; if (v === 'day') return 'в день'; return ''; }
+function getServingsStep(dish) {
+  if (!dish.limitServings) return 1;
+  const base = dish.servings || 1;
+  const mult = parseInt(dish.servingsMultiplicity) || 1;
+  if (!Number.isInteger(base) || !Number.isInteger(mult) || mult < 1 || mult > base) return 1;
+  if (base % mult !== 0) return 1;
+  return base / mult;
+}
+function getPricePerBase(p) {
+  const b = getBaseUnit(p);
+  if (p.soldAsWhole && p.packAmount > 0 && p.packPrice > 0) {
+    let packAmtInBase = p.packAmount;
+    if (b === 'г' && p.unit === 'кг') packAmtInBase *= 1000;
+    if (b === 'мл' && p.unit === 'л') packAmtInBase *= 1000;
+    return p.packPrice / packAmtInBase;
+  }
+  if (b === 'г') return p.unit === 'кг' ? p.price / 1000 : p.price;
+  if (b === 'мл') return p.unit === 'л' ? p.price / 1000 : p.price;
+  return p.price;
+}
+function getGrams(p, a, u) { const d = p.density || 1;
+  switch (u) {
+    case 'г': return a; case 'кг': return a * 1000; case 'мл': return a * d; case 'л': return a * 1000 * d;
+    case 'шт': return a * (p.avgWeightPerPiece || 0); case 'ч.л.': return a * 5 * d;
+    case 'ст.л.': return a * 15 * d; case 'стакан': return a * 250 * d; default: return a; } }
+function convertToBase(p, a, u) {
+  const b = getBaseUnit(p);
+  if (b === 'шт') { if (u === 'шт') return a; return getGrams(p, a, u) / (p.avgWeightPerPiece || 1); }
+  const g = getGrams(p, a, u);
+  if (b === 'г') return g; if (b === 'мл') return g / (p.density || 1); return a;
+}
+function calculateDishCost(d) {
+  let t = 0;
+  for (const i of d.ingredients) { const p = getProduct(i.productId); if (p) t += convertToBase(p, i.amount, i.unit) * getPricePerBase(p); }
+  return t / (d.servings || 1);
+}
+function calculateDishKbzhu(d) {
+  let t = { calories: 0, protein: 0, fat: 0, carbs: 0 };
+  for (const i of d.ingredients) {
+    const p = getProduct(i.productId); if (!p || !p.kbzhu) continue;
+    const f = getGrams(p, i.amount, i.unit) / 100;
+    t.calories += (p.kbzhu.calories || 0) * f; t.protein += (p.kbzhu.protein || 0) * f;
+    t.fat += (p.kbzhu.fat || 0) * f; t.carbs += (p.kbzhu.carbs || 0) * f;
+  }
+  const s = d.servings || 1;
+  return { calories: t.calories / s, protein: t.protein / s, fat: t.fat / s, carbs: t.carbs / s };
+}
+function getDishKbzhu(d) { if (d.autoKbzhu) return calculateDishKbzhu(d); return d.kbzhu || { calories: 0, protein: 0, fat: 0, carbs: 0 }; }
+function formatAmount(a, p) {
+  const b = getBaseUnit(p);
+  if (b === 'г') { if (a >= 1000) { const kg = Math.ceil(a / 100) / 10; return kg.toFixed(1) + ' кг'; } return Math.ceil(a) + ' г'; }
+  if (b === 'мл') { if (a >= 1000) { const l = Math.ceil(a / 100) / 10; return l.toFixed(1) + ' л'; } return Math.ceil(a) + ' мл'; }
+  return Math.ceil(a) + ' шт';
+}
+function formatPrice(a) { return a.toFixed(2) + ' ₽'; }
+function escapeHtml(s) { return s ? s.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])) : ''; }
+function formatIngredientAmount(a) {
+  if (Number.isInteger(a)) return String(a);
+  const s = a.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  return s || '0';
+}
+function computePurchase(product, neededAmount) {
+  const base = getBaseUnit(product);
+  if (product.soldAsWhole && product.packAmount > 0 && product.packPrice > 0) {
+    let packAmtInBase = product.packAmount;
+    if (base === 'г' && product.unit === 'кг') packAmtInBase *= 1000;
+    if (base === 'мл' && product.unit === 'л') packAmtInBase *= 1000;
+    const packCount = Math.ceil(neededAmount / packAmtInBase);
+    return { isWholePack: true, packCount, packSize: packAmtInBase, packPrice: product.packPrice, cost: packCount * product.packPrice, base, neededAmount };
+  }
+  if (base === 'шт') {
+    const rounded = Math.ceil(neededAmount);
+    return { isWholePack: false, cost: rounded * getPricePerBase(product), base, neededAmount, rounded };
+  }
+  return { isWholePack: false, cost: neededAmount * getPricePerBase(product), base, neededAmount };
+}
+const KBZHU_DISCLAIMER = 'ℹ️ Информация о калорийности, белках, жирах и углеводах является справочной и ориентировочной.';
+const PRICE_DISCLAIMER = 'ℹ️ Цены в списке являются ориентировочными.';
+
+function applyInline(s) {
+  if (!s) return '';
+  let result = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  result = result.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+  return result;
+}
+function renderRecipeText(text) {
+  if (!text) return '';
+  const safe = escapeHtml(text);
+  const lines = safe.split('\n');
+  const out = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    if (trimmed.startsWith('## ')) out.push(`<h5>${applyInline(trimmed.slice(3).trim())}</h5>`);
+    else out.push(`<p>${applyInline(trimmed)}</p>`);
+  }
+  return `<div class="recipe-rendered">${out.join('')}</div>`;
+}
+function sortRu(arr, keyFn) {
+  return [...arr].sort((a, b) => String(keyFn(a)).localeCompare(String(keyFn(b)), 'ru'));
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+  if (isAdmin) { app.innerHTML = renderAdmin(); bindAdminEvents(); }
+  else { app.innerHTML = renderBuyer(); bindBuyerEvents(); }
+}
+
+function groupIngredients(ingredients) {
+  const groups = [];
+  const map = {};
+  for (const ing of ingredients) {
+    const g = (ing.group || '').trim();
+    const key = g || '__main__';
+    if (!map[key]) { map[key] = { name: g, items: [] }; groups.push(map[key]); }
+    map[key].items.push(ing);
+  }
+  return groups;
+}
+
+function buildIngredientsBlock(dish, selectedServings, forPrint) {
+  const factor = selectedServings / (dish.servings || 1);
+  const showTwoCols = selectedServings !== dish.servings;
+  const groups = groupIngredients(dish.ingredients);
+  const hasMultipleGroups = groups.length > 1;
+
+  if (!forPrint) {
+    const renderGroup = (grp) => {
+      const colBase = [], colUser = [];
+      for (const i of grp.items) {
+        const p = getProduct(i.productId); if (!p) continue;
+        const baseAmt = formatIngredientAmount(i.amount);
+        const userRaw = i.amount * factor;
+        const userAmt = formatIngredientAmount(userRaw);
+        const isFrac = p.unit === 'шт' && Math.abs(userRaw - Math.round(userRaw)) > 1e-6;
+        colBase.push({ name: p.name, amt: `${baseAmt} ${i.unit}` });
+        colUser.push({ name: p.name, amt: `${userAmt} ${i.unit}`, fractional: isFrac });
+      }
+      if (!colBase.length) return '';
+      const headHtml = (grp.name && hasMultipleGroups) ? `<div class="ing-group-head">${escapeHtml(grp.name)}</div>` : '';
+      if (!showTwoCols) {
+        return `<div class="ing-group">${headHtml}<div class="ing-compare single"><div class="ing-col"><div class="ing-col-head">На ${dish.servings} порц.</div><ul class="ing-list">${colBase.map(x => `<li><span class="ing-name">${escapeHtml(x.name)}</span><span class="ing-amt">${escapeHtml(x.amt)}</span></li>`).join('')}</ul></div></div></div>`;
+      }
+      return `<div class="ing-group">${headHtml}<div class="ing-compare"><div class="ing-col"><div class="ing-col-head">На базовое (${dish.servings} порц.)</div><ul class="ing-list">${colBase.map(x => `<li><span class="ing-name">${escapeHtml(x.name)}</span><span class="ing-amt">${escapeHtml(x.amt)}</span></li>`).join('')}</ul></div><div class="ing-col"><div class="ing-col-head">На ваше (${selectedServings} порц.)</div><ul class="ing-list">${colUser.map(x => `<li><span class="ing-name">${escapeHtml(x.name)}</span><span class="ing-amt${x.fractional ? ' fractional' : ''}">${escapeHtml(x.amt)}</span></li>`).join('')}</ul></div></div></div>`;
+    };
+    return groups.map(renderGroup).join('');
+  }
+
+  if (groups.length <= 1) {
+    const colBase = [], colUser = [];
+    for (const i of dish.ingredients) {
+      const p = getProduct(i.productId); if (!p) continue;
+      const baseAmt = formatIngredientAmount(i.amount);
+      const userRaw = i.amount * factor;
+      const userAmt = formatIngredientAmount(userRaw);
+      const isFrac = p.unit === 'шт' && Math.abs(userRaw - Math.round(userRaw)) > 1e-6;
+      colBase.push({ name: p.name, amt: `${baseAmt} ${i.unit}` });
+      colUser.push({ name: p.name, amt: `${userAmt} ${i.unit}`, fractional: isFrac });
+    }
+    if (!showTwoCols) {
+      return `<div class="ing-cmp-print"><div class="ing-col-print"><div class="ing-head-print">На ${dish.servings} порц.</div><ul class="ing-list-print">${colBase.map(x => `<li><span>${escapeHtml(x.name)}</span><span>${escapeHtml(x.amt)}</span></li>`).join('')}</ul></div></div>`;
+    }
+    return `<div class="ing-cmp-print"><div class="ing-col-print"><div class="ing-head-print">На базовое (${dish.servings} порц.)</div><ul class="ing-list-print">${colBase.map(x => `<li><span>${escapeHtml(x.name)}</span><span>${escapeHtml(x.amt)}</span></li>`).join('')}</ul></div><div class="ing-col-print"><div class="ing-head-print">На ваше (${selectedServings} порц.)</div><ul class="ing-list-print">${colUser.map(x => `<li><span>${escapeHtml(x.name)}</span><span class="b">${escapeHtml(x.amt)}</span></li>`).join('')}</ul></div></div>`;
+  }
+
+  const ungrouped = groups.find(g => !g.name);
+  const namedGroups = groups.filter(g => g.name);
+  const orderedGroups = ungrouped ? [ungrouped, ...namedGroups] : namedGroups;
+  const colsHtml = orderedGroups.map(grp => {
+    const itemsHtml = grp.items.map(ing => {
+      const p = getProduct(ing.productId); if (!p) return '';
+      const amt = ing.amount * factor;
+      return `<li><span>${escapeHtml(p.name)}</span><span class="amt-print">${formatIngredientAmount(amt)} ${ing.unit}</span></li>`;
+    }).filter(x => x).join('');
+    if (!itemsHtml) return '';
+    const head = grp.name ? `<div class="ing-group-col-head">${escapeHtml(grp.name)}</div>` : '';
+    return `<div class="ing-group-col">${head}<ul class="ing-list-print">${itemsHtml}</ul></div>`;
+  }).filter(x => x).join('');
+  return `<div class="ing-horizontal">${colsHtml}</div>`;
+}
+
+function openDishModal(id) {
+  const set = getActiveSet(); const d = set.dishes.find(x => x.id === id); if (!d) return;
+  const sel = (state.selections[set.id] || {})[id];
+  const selectedServings = sel ? sel.servings : d.servings;
+  const kb = getDishKbzhu(d); const cost = calculateDishCost(d);
+  const whenLabel = getWhenToCookLabel(d.whenToCook);
+  const problems = (function() {
+    const p = []; if (selectedServings === d.servings) return p;
+    const f = selectedServings / (d.servings || 1);
+    for (const ing of d.ingredients) {
+      const pr = getProduct(ing.productId);
+      if (!pr || pr.unit !== 'шт' || ing.unit !== 'шт') continue;
+      const n = ing.amount * f;
+      if (Math.abs(n - Math.round(n)) > 1e-6) p.push({ name: pr.name, amount: n });
+    }
+    return p;
+  })();
+  const step = getServingsStep(d);
+  const ingBlock = buildIngredientsBlock(d, selectedServings, false);
+  let optionsHtml = '';
+  if (step > 1) optionsHtml = `<div class="modal-options">📋 Шаг порций: ${step}. Доступно: ${step}, ${step*2}, ${step*3}…</div>`;
+  let warningHtml = '';
+  if (problems.length) {
+    const problemsText = problems.map(pr => `${formatIngredientAmount(pr.amount)} ${pr.name}`).join(', ');
+    warningHtml = `<div class="modal-warning">⚠️ При ${selectedServings} порц. получится дробное количество: ${problemsText}.</div>`;
+  }
+  const m = document.createElement('div'); m.className = 'modal-overlay';
+  m.innerHTML = `<div class="modal-content"><button class="modal-close">&times;</button>${d.photoUrl ? `<img src="${d.photoUrl}" class="modal-photo" onerror="this.style.display='none'">` : ''}<h2>${escapeHtml(d.name)}</h2>${whenLabel ? `<div class="modal-when">⏰ ${whenLabel}</div>` : ''}<p style="color:#6B5D3E">🔥 ${Math.round(kb.calories)} ккал · Б ${kb.protein.toFixed(1)} · Ж ${kb.fat.toFixed(1)} · У ${kb.carbs.toFixed(1)} | 💰 ${formatPrice(cost)}/порц</p><p style="color:#8B7B5E; font-size:0.78rem; font-style:italic; margin-top:-6px;">Значения справочные.</p>${optionsHtml}${warningHtml}<h4>🥕 Ингредиенты</h4>${ingBlock}<h4>📖 Рецепт</h4>${d.recipe && d.recipe.trim() ? renderRecipeText(d.recipe) : `<p style="color:#B8A888;font-style:italic">Рецепт не указан.</p>`}</div>`;
+  document.getElementById('modalRoot').appendChild(m);
+  m.querySelector('.modal-close').addEventListener('click', () => m.remove());
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+}
+
+function buildShoppingList(setId) {
+  const set = state.menuSets.find(s => s.id === setId); if (!set) return {};
+  const sel = state.selections[setId] || {}; const needed = {};
+  for (const d of set.dishes) {
+    const s = sel[d.id]; if (!s || !s.servings || s.servings <= 0) continue;
+    const f = s.servings / (d.servings || 1);
+    for (const i of d.ingredients) {
+      const p = getProduct(i.productId); if (!p) continue;
+      needed[p.id] = (needed[p.id] || 0) + convertToBase(p, i.amount * f, i.unit);
+    }
+  }
+  const groups = {};
+  for (const [pid, amt] of Object.entries(needed)) {
+    const p = getProduct(pid); if (!p) continue;
+    const c = p.category || 'Прочее';
+    if (!groups[c]) groups[c] = [];
+    groups[c].push({ product: p, baseAmount: amt });
+  }
+  for (const c in groups) groups[c].sort((a, b) => a.product.name.localeCompare(b.product.name, 'ru'));
+  const sortedGroups = {};
+  for (const c of Object.keys(groups).sort((a, b) => a.localeCompare(b, 'ru'))) sortedGroups[c] = groups[c];
+  return sortedGroups;
+}
+
+function printMenu() {
+  const set = getActiveSet(); const sel = state.selections[set.id] || {};
+  const dishes = set.dishes.filter(d => sel[d.id]);
+  if (!dishes.length) { alert('Выберите хотя бы одно блюдо'); return; }
+  const byCat = {};
+  for (const d of dishes) { const c = d.category || 'Прочее'; if (!byCat[c]) byCat[c] = []; byCat[c].push(d); }
+  const allCats = getAllDishCategories();
+  const orderedCats = allCats.filter(c => byCat[c] && byCat[c].length);
+  for (const c in byCat) if (!orderedCats.includes(c)) orderedCats.push(c);
+
+  const renderDish = (d, isFirstInCat) => {
+    const kb = getDishKbzhu(d); const cost = calculateDishCost(d);
+    const s = sel[d.id].servings;
+    const whenLabel = getWhenToCookLabel(d.whenToCook);
+    const ingBlock = buildIngredientsBlock(d, s, true);
+    return `<div class="dish-block${isFirstInCat ? ' first' : ''}"><div class="dish-head"><h3 class="dish-name">${escapeHtml(d.name)}</h3>${whenLabel ? `<p class="when">⏰ ${whenLabel}</p>` : ''}<p class="meta">🔥 ${Math.round(kb.calories)} ккал · Б ${kb.protein.toFixed(1)} · Ж ${kb.fat.toFixed(1)} · У ${kb.carbs.toFixed(1)} | ${formatPrice(cost)}/порц | На ${s} порц.</p></div><div class="sub-title">Ингредиенты</div>${ingBlock}<div class="sub-title">Рецепт</div>${renderRecipeText(d.recipe)}</div>`;
+  };
+
+  const categoriesHtml = orderedCats.map(cat => {
+    const dishesInCat = [...byCat[cat]].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+    return `<section class="category-section"><h2 class="category-heading">${escapeHtml(cat)}</h2>${dishesInCat.map((d, i) => renderDish(d, i === 0)).join('')}</section>`;
+  }).join('');
+
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(set.name)}</title><style>@page{size:A4 portrait;margin:1.5cm}body{font-family:'Times New Roman',serif;margin:0;padding:0;font-size:12pt;color:#000}h1{text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin:0 0 10px 0}.disc{font-size:9pt;color:#555;font-style:italic;text-align:center;margin-bottom:14px;padding:6px;border-bottom:1px dashed #aaa}.category-heading{font-size:15pt;color:#8B1528;border-bottom:2px solid #8B1528;padding-bottom:3px;margin:14px 0 6px 0}.dish-block{margin:0 0 10px 0;padding-top:8px;border-top:1px dashed #999}.dish-block.first{border-top:none;padding-top:0}.dish-name{font-size:12.5pt;margin:0 0 3px 0}.when{font-style:italic;color:#8B1528;margin:1px 0 3px 0;font-size:10.5pt}.meta{color:#333;margin:1px 0 4px 0;font-size:10pt}.sub-title{font-size:11pt;font-weight:bold;margin:6px 0 2px 0}.recipe-rendered{line-height:1.4}.recipe-rendered h5{color:#8B1528;font-size:11.5pt;margin:6px 0 2px 0;font-weight:bold}.recipe-rendered p{margin:0 0 5px 0}.recipe-rendered strong{font-weight:bold;color:#000}.recipe-rendered em{font-style:italic}.ing-cmp-print{display:flex;gap:24px;margin:0;max-width:520px}.ing-col-print{flex:1}.ing-head-print{font-size:10pt;font-weight:bold;padding-bottom:3px;border-bottom:1px solid #000;margin-bottom:4px}.ing-list-print{list-style:none;padding:0;margin:0;font-size:10pt}.ing-list-print li{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #ddd;gap:6px}.ing-horizontal{display:flex;flex-wrap:wrap;gap:10px 24px;max-width:480px}.ing-group-col{flex:1 1 120px;min-width:120px}.ing-group-col-head{font-size:10pt;font-weight:bold;padding-bottom:3px;border-bottom:1px solid #000;margin-bottom:4px}.ing-list-print li .amt-print{font-weight:bold;white-space:nowrap}</style></head><body><h1>🎄 ${escapeHtml(set.name)} 🎁</h1><div class="disc">Информация о калорийности является справочной.</div>${categoriesHtml}</body></html>`);
+  w.document.close(); w.print();
+}
+
+function printShoppingList() {
+  const set = getActiveSet(); const groups = buildShoppingList(set.id); const purch = state.purchased[set.id] || {};
+  let grandTotal = 0; let purchasedTotal = 0; let categoriesHtml = '';
+  for (const cat in groups) {
+    let catTotal = 0; let itemsHtml = '';
+    for (const it of groups[cat]) {
+      const p = it.product; const info = computePurchase(p, it.baseAmount);
+      catTotal += info.cost;
+      if (purch[p.id]) purchasedTotal += info.cost;
+      
+      const exactNeed = formatAmount(it.baseAmount, p);
+      let amountStr = info.isWholePack ? `${info.packCount} упак. × ${formatAmount(info.packSize, p)}<br><small style="color:#666; font-size:8pt;">(нужно: ${exactNeed})</small>` : exactNeed;
+      
+      const priceStr = formatPrice(info.cost);
+      const purchasedClass = purch[p.id] ? ' purchased' : '';
+      itemsHtml += `<div class="item-row${purchasedClass}"><span class="item-name">${escapeHtml(p.name)}</span><span class="item-amount">${amountStr}</span><span class="item-price">${priceStr}</span></div>`;
+    }
+    grandTotal += catTotal;
+    categoriesHtml += `<div class="cat-card"><div class="cat-header"><span>${escapeHtml(cat)}</span><span class="cat-sum">${formatPrice(catTotal)}</span></div>${itemsHtml}</div>`;
+  }
+  const remaining = grandTotal - purchasedTotal;
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(set.name)} — список покупок</title><style>@page{size:A4 portrait;margin:1.5cm}body{font-family:'Times New Roman',serif;margin:0;padding:0;color:#000;font-size:10pt}h1{font-size:18pt;text-align:center;margin:0 0 10px 0;border-bottom:2px solid #000;padding-bottom:8px}.disc{font-size:9pt;color:#555;font-style:italic;text-align:center;margin-bottom:16px;padding:6px;border-bottom:1px dashed #aaa}.shopping-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px}.cat-card{break-inside:avoid}.cat-header{display:flex;justify-content:space-between;border-bottom:1px solid #aaa;padding:4px 0 2px 0;font-weight:bold;font-size:12pt;margin-bottom:2px}.item-row{display:flex;justify-content:space-between;padding:2px 0;font-size:10pt}.item-name{flex:2}.item-amount{flex:1.2;text-align:center}.item-price{flex:1;text-align:right;font-style:italic}.grand-total{grid-column:span 2;font-size:12pt;font-weight:bold;margin-top:16px;border-top:1px solid #000;text-align:right;padding-top:6px}.grand-total-remaining{font-size:11pt;color:#1B6B4C;margin-top:2px}.purchased{text-decoration:line-through;color:#888}</style></head><body><h1>🎄 ${escapeHtml(set.name)} — список покупок</h1><div class="disc">Цены ориентировочные.</div><div class="shopping-grid">${categoriesHtml}<div class="grand-total">Итого: ${formatPrice(grandTotal)}<div class="grand-total-remaining">Осталось потратить: ${formatPrice(remaining)}</div></div></div></body></html>`);
+  w.document.close(); w.print();
+}
+
+function renderBuyer() {
+  const set = getActiveSet();
+  if (!set) return `<div class="container"><p style="color:#FFE97F">Нет активного набора.</p></div>`;
+  const selections = state.selections[set.id] || {};
+  const purchased = state.purchased[set.id] || {};
+  const tab = window._buyerTab || 'catalog';
+  let catalogHtml = '';
+  const allCats = getAllDishCategories();
+  for (const cat of allCats) {
+    const dishes = sortRu(set.dishes.filter(d => d.category === cat), d => d.name);
+    if (!dishes.length) continue;
+    catalogHtml += `<h3 class="category-title">${cat}</h3><div class="cards-grid">`;
+    for (const d of dishes) {
+      const sel = selections[d.id]; const selected = !!sel;
+      const servings = sel ? sel.servings : d.servings;
+      const kbzhu = getDishKbzhu(d); const cost = calculateDishCost(d);
+      const whenLabel = getWhenToCookLabel(d.whenToCook);
+      const step = getServingsStep(d);
+      const minusDisabled = !selected || servings <= step;
+      const plusDisabled = !selected;
+      catalogHtml += `<div class="dish-card" data-dish-id="${d.id}"><div class="dish-photo" style="background-image:url('${d.photoUrl || ''}')">${!d.photoUrl ? '<span>🍽️</span>' : ''}</div><div class="dish-info"><h4>${escapeHtml(d.name)}</h4><div class="dish-meta"><span>🔥 ${Math.round(kbzhu.calories)} ккал</span><span>💰 ${formatPrice(cost)}/порц</span>${whenLabel ? `<span class="when-badge">${whenLabel}</span>` : ''}</div><div class="dish-select"><label><input type="checkbox" class="dish-checkbox" data-dish-id="${d.id}" ${selected ? 'checked' : ''}>Добавить</label><div class="servings-control"><button class="serv-btn" data-dish-id="${d.id}" data-action="minus" ${minusDisabled ? 'disabled' : ''}>−</button><input type="number" class="dish-servings" data-dish-id="${d.id}" min="${step}" step="${step}" value="${servings}" ${selected ? '' : 'disabled'} readonly><button class="serv-btn" data-dish-id="${d.id}" data-action="plus" ${plusDisabled ? 'disabled' : ''}>+</button></div><span>порц.</span></div><div class="dish-hint">👆 Нажмите на карточку, чтобы открыть рецепт${step > 1 ? ` · шаг ${step}` : ''}</div></div></div>`;
+    }
+    catalogHtml += `</div>`;
+  }
+  let shoppingHtml = '';
+  if (tab === 'shopping') {
+    const groups = buildShoppingList(set.id); const has = Object.keys(groups).length > 0;
+    let total = 0, purchasedTotal = 0;
+    for (const c in groups) {
+      for (const it of groups[c]) {
+        const info = computePurchase(it.product, it.baseAmount);
+        total += info.cost;
+        if (purchased[it.product.id]) purchasedTotal += info.cost;
+      }
+    }
+    const remaining = total - purchasedTotal;
+    shoppingHtml = `<div class="shopping-header"><button class="btn secondary" id="printShoppingBtn">🖨️ Печать списка</button><button class="btn danger" id="resetMenuBtn">Сбросить всё меню</button></div>${has ? '<div class="shopping-groups">' : '<p>Список покупок пуст.</p>'}`;
+    for (const c in groups) {
+      shoppingHtml += `<div class="shopping-category"><h4>${c}</h4>`;
+      for (const it of groups[c]) {
+        const p = it.product; const isP = purchased[p.id] || false;
+        const info = computePurchase(p, it.baseAmount);
+        
+        const exactNeed = formatAmount(it.baseAmount, p);
+        let amountStr, priceStr;
+        if (info.isWholePack) {
+          amountStr = `${info.packCount} упак. <span class="pack-badge">по ${formatAmount(info.packSize, p)}</span><span class="exact-need">(нужно: ${exactNeed})</span>`;
+          priceStr = `${info.packCount} × ${formatPrice(info.packPrice)} = ${formatPrice(info.cost)}`;
+        } else {
+          amountStr = exactNeed;
+          priceStr = formatPrice(info.cost);
+        }
+        shoppingHtml += `<div class="shopping-item ${isP ? 'purchased' : ''}"><label><input type="checkbox" class="purchase-checkbox" data-product-id="${p.id}" ${isP ? 'checked' : ''}><span class="item-name">${escapeHtml(p.name)}</span></label><span class="item-amount">${amountStr}</span><span class="item-price">${priceStr}</span></div>`;
+      }
+      shoppingHtml += `</div>`;
+    }
+    if (has) shoppingHtml += `<div class="shopping-total">🎁 Итого: <strong>${formatPrice(total)}</strong><div class="shopping-remaining">Осталось потратить: ${formatPrice(remaining)}</div><div class="shopping-total-note">Цены ориентировочные</div></div></div>`;
+  }
+  const contentHtml = tab === 'catalog' ? `<p class="disclaimer">${KBZHU_DISCLAIMER}</p>${catalogHtml}` : `<p class="disclaimer">${PRICE_DISCLAIMER}</p>${shoppingHtml}`;
+  return `<div class="container"><header class="app-header"><h1>${escapeHtml(set.name)}</h1>${tab === 'catalog' ? '<button class="btn" id="printMenuBtn">🖨️ Печать меню</button>' : ''}</header><div class="tabs"><button class="tab-btn ${tab === 'catalog' ? 'active' : ''}" data-tab="catalog">📖 Каталог блюд</button><button class="tab-btn ${tab === 'shopping' ? 'active' : ''}" data-tab="shopping">🛒 Список покупок</button></div><div class="tab-content">${contentHtml}</div></div>`;
+}
+
+function bindBuyerEvents() {
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { window._buyerTab = b.dataset.tab; render(); }));
+  document.querySelectorAll('.dish-checkbox').forEach(cb => cb.addEventListener('change', () => {
+    const id = cb.dataset.dishId; const set = getActiveSet();
+    if (!state.selections[set.id]) state.selections[set.id] = {};
+    if (cb.checked) { const d = set.dishes.find(x => x.id === id); state.selections[set.id][id] = { servings: d.servings }; }
+    else delete state.selections[set.id][id];
+    saveState(); render();
+  }));
+  document.querySelectorAll('.serv-btn').forEach(btn => btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const id = btn.dataset.dishId; const action = btn.dataset.action;
+    const set = getActiveSet(); const d = set.dishes.find(x => x.id === id); if (!d) return;
+    if (!state.selections[set.id] || !state.selections[set.id][id]) return;
+    const step = getServingsStep(d);
+    let cur = state.selections[set.id][id].servings || d.servings;
+    if (action === 'plus') cur += step; else cur -= step;
+    if (cur < step) cur = step;
+    state.selections[set.id][id].servings = cur;
+    saveState(); render();
+  }));
+  document.querySelectorAll('.dish-card').forEach(c => c.addEventListener('click', e => {
+    if (e.target.closest('.dish-select') || e.target.closest('input') || e.target.closest('button')) return;
+    openDishModal(c.dataset.dishId);
+  }));
+  document.querySelectorAll('.purchase-checkbox').forEach(cb => cb.addEventListener('change', () => {
+    const id = cb.dataset.productId; const set = getActiveSet();
+    if (!state.purchased[set.id]) state.purchased[set.id] = {};
+    state.purchased[set.id][id] = cb.checked; saveState(); render();
+  }));
+  const pm = document.getElementById('printMenuBtn'); if (pm) pm.addEventListener('click', printMenu);
+  const ps = document.getElementById('printShoppingBtn'); if (ps) ps.addEventListener('click', printShoppingList);
+  const rm = document.getElementById('resetMenuBtn'); if (rm) rm.addEventListener('click', () => {
+    if (confirm('Сбросить всё меню?')) { const s = getActiveSet(); state.selections[s.id] = {}; state.purchased[s.id] = {}; saveState(); render(); }
+  });
+}
+
+function renderAdmin() {
+  const set = getActiveSet();
+  const tab = window._adminTab || 'sets';
+  const tabs = [
+    { id: 'sets', label: '📚 Наборы меню' },
+    { id: 'dishes', label: '🍲 Рецепты' },
+    { id: 'categories', label: '🏷️ Категории' },
+    { id: 'products', label: '🥕 Продукты' },
+    { id: 'io', label: '💾 Экспорт/Импорт' }
+  ];
+  let content = '';
+  if (tab === 'sets') content = renderAdminSets();
+  else if (tab === 'dishes') content = renderAdminDishes(set);
+  else if (tab === 'categories') content = renderAdminCategories();
+  else if (tab === 'products') content = renderAdminProducts();
+  else if (tab === 'io') content = renderAdminIO();
+  return `<div class="container admin"><header class="app-header"><h1>Админка: ${set ? escapeHtml(set.name) : '—'}</h1><a href="?" class="btn secondary">Выйти</a></header><div class="tabs">${tabs.map(t => `<button class="tab-btn ${tab === t.id ? 'active' : ''}" data-admin-tab="${t.id}">${t.label}</button>`).join('')}</div><div class="tab-content">${content}</div></div>`;
+}
+
+function renderAdminCategories() {
+  const dishesByCat = {};
+  for (const set of state.menuSets) {
+    for (const d of set.dishes) {
+      if (d.category) dishesByCat[d.category] = (dishesByCat[d.category] || 0) + 1;
+    }
+  }
+  let h = `<div class="form-hint" style="margin-bottom:12px;">💡 Порядок категорий определяет, в каком порядке они показываются покупателю. Стрелки ↑↓ меняют порядок.</div><button class="btn" id="addCategoryBtn">➕ Добавить категорию</button><div class="admin-list">`;
+  for (let i = 0; i < state.dishCategories.length; i++) {
+    const cat = state.dishCategories[i];
+    const count = dishesByCat[cat] || 0;
+    const isFirst = i === 0;
+    const isLast = i === state.dishCategories.length - 1;
+    h += `<div class="admin-item"><div style="flex:1;"><strong>${escapeHtml(cat)}</strong><div class="small">Рецептов: ${count}</div></div><div class="admin-actions"><button class="btn small secondary cat-action" data-action="up" data-cat="${escapeHtml(cat)}" ${isFirst ? 'disabled style="opacity:0.3"' : ''}>↑</button><button class="btn small secondary cat-action" data-action="down" data-cat="${escapeHtml(cat)}" ${isLast ? 'disabled style="opacity:0.3"' : ''}>↓</button><button class="btn small secondary cat-action" data-action="rename" data-cat="${escapeHtml(cat)}">✏️</button><button class="btn small danger cat-action" data-action="delete" data-cat="${escapeHtml(cat)}">🗑</button></div></div>`;
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderAdminSets() {
+  let h = `<button class="btn" id="addSetBtn">➕ Создать набор</button><div class="admin-list">`;
+  for (const s of state.menuSets) {
+    const a = s.id === state.activeMenuSetId;
+    h += `<div class="admin-item ${a ? 'active-item' : ''}"><div><strong>${escapeHtml(s.name)}</strong> ${a ? '<span class="badge">активен</span>' : ''}<div class="small">Блюд: ${s.dishes.length}</div></div><div class="admin-actions">${!a ? `<button class="btn small make-active" data-set-id="${s.id}">Активировать</button>` : ''}<button class="btn small secondary rename-set" data-set-id="${s.id}">✏️</button><button class="btn small danger delete-set" data-set-id="${s.id}">🗑</button></div></div>`;
+  }
+  return h + '</div>';
+}
+
+function renderAdminDishes(set) {
+  if (!set) return '<p>Нет активного набора.</p>';
+  const otherSets = state.menuSets.filter(s => s.id !== set.id);
+  let h = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;"><button class="btn" id="addDishBtn">➕ Добавить рецепт</button>${otherSets.length ? `<select id="copyFromSetSelect" style="width:auto; margin:0; padding:10px 14px;"><option value="">📋 Копировать из другого набора...</option>${otherSets.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (${s.dishes.length})</option>`).join('')}</select>` : ''}</div>`;
+  if (!set.dishes.length) return h + '<p style="color:#8B7B5E;font-style:italic;padding:12px;">Пока нет рецептов.</p>';
+  const byCat = {};
+  for (const d of set.dishes) { const c = d.category || 'Прочее'; if (!byCat[c]) byCat[c] = []; byCat[c].push(d); }
+  const allCats = getAllDishCategories();
+  const orderedCats = allCats.filter(c => byCat[c] && byCat[c].length);
+  for (const c in byCat) if (!orderedCats.includes(c)) orderedCats.push(c);
+  for (const cat of orderedCats) {
+    const dishesInCat = sortRu(byCat[cat], d => d.name);
+    h += `<h3 class="admin-category-title dish">${escapeHtml(cat)} (${dishesInCat.length})</h3><div class="admin-list">`;
+    for (const d of dishesInCat) {
+      const cost = calculateDishCost(d); const kb = getDishKbzhu(d);
+      const recipeText = (d.recipe || '').replace(/\s+/g, ' ').trim();
+      const recipePreview = recipeText ? (recipeText.length > 90 ? recipeText.slice(0, 90) + '…' : recipeText) : 'рецепт не указан';
+      const whenLabel = getWhenToCookLabel(d.whenToCook);
+      h += `<div class="admin-item"><div style="flex:1; min-width:220px;"><strong>${escapeHtml(d.name)}</strong> ${whenLabel ? `<span class="when-badge">${whenLabel}</span>` : ''}<div class="small">${d.category} · ${d.servings} порц. · ${d.ingredients.length} ингр. · 💰 ${formatPrice(cost)}/порц · 🔥 ${Math.round(kb.calories)} ккал</div><div class="recipe-preview">📖 «${escapeHtml(recipePreview)}»</div></div><div class="admin-actions"><button class="btn small secondary edit-dish" data-dish-id="${d.id}">✏️</button><button class="btn small danger delete-dish" data-dish-id="${d.id}">🗑</button></div></div>`;
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+function renderAdminProducts() {
+  let h = `<button class="btn" id="addProductBtn">➕ Добавить продукт</button>`;
+  const byCategory = {};
+  for (const cat of state.productCategories) byCategory[cat] = [];
+  for (const p of state.products) {
+    const c = p.category || 'Прочее';
+    if (!byCategory[c]) byCategory[c] = [];
+    byCategory[c].push(p);
+  }
+  const orderedCats = [...state.productCategories];
+  for (const c in byCategory) if (!orderedCats.includes(c)) orderedCats.push(c);
+  for (const cat of orderedCats) {
+    const items = byCategory[cat] || [];
+    if (!items.length) continue;
+    items.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+    h += `<h3 class="admin-category-title">${escapeHtml(cat)} (${items.length})</h3><div class="products-grid">`;
+    for (const p of items) {
+      const kb = p.kbzhu || {};
+      const priceLine = p.soldAsWhole && p.packAmount > 0 && p.packPrice > 0 ? `${p.packPrice} ₽ / упак. ${p.packAmount} ${p.unit}` : `${p.price} ₽ / ${p.unit}`;
+      h += `<div class="admin-product-card"><div class="card-name">${escapeHtml(p.name)}</div><div class="card-meta">💰 ${priceLine}</div><div class="card-meta">🔥 ${kb.calories || 0} ккал · Б ${kb.protein || 0} · Ж ${kb.fat || 0} · У ${kb.carbs || 0}</div><div class="card-actions"><button class="btn small secondary edit-product" data-product-id="${p.id}">✏️</button><button class="btn small danger delete-product" data-product-id="${p.id}">🗑</button></div></div>`;
+    }
+    h += `</div>`;
+  }
+  return h;
+}
+
+function renderAdminIO() {
+  const set = getActiveSet();
+  return `<div class="io-section"><div class="publish-block"><h3>📥 Скачать готовый HTML</h3><p>В файл вшиваются все данные.</p><button class="btn" id="downloadHtmlBtn" style="font-size:1.1rem; padding:14px 28px;">📥 Скачать HTML</button></div><div class="publish-block" style="background:linear-gradient(135deg,#E8F4EC,#FFF5E6);"><h3>📤 Экспорт рецептов (JSON)</h3><div style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn secondary" id="exportCurrentRecipesBtn">📤 Текущего набора</button><button class="btn secondary" id="exportAllRecipesBtn">📤 Всех наборов</button></div></div><div class="publish-block" style="background:linear-gradient(135deg,#FFF5E6,#E8F4EC);"><h3>📥 Импорт рецептов (JSON)</h3><p>Добавятся в текущий набор «${set ? escapeHtml(set.name) : '—'}».</p><input type="file" id="importRecipesInput" accept=".json"></div><h3>💾 Полный бэкап</h3><div style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn secondary" id="exportBtn">Скачать полный JSON</button><label class="btn secondary" style="cursor:pointer; margin:0;">📂 Импорт полного бэкапа<input type="file" id="importInput" accept=".json" style="display:none;"></label></div><h3>⚠️ Сброс</h3><button class="btn danger" id="resetAllBtn">Сбросить всё и вернуть демо</button></div>`;
+}
+
+function exportRecipes(scope) {
+  let dishesToExport = []; let sourceName = '';
+  if (scope === 'current') { const set = getActiveSet(); if (!set) return; dishesToExport = set.dishes; sourceName = set.name; }
+  else { for (const set of state.menuSets) for (const d of set.dishes) dishesToExport.push({ ...d, _sourceSetName: set.name }); sourceName = 'всех наборов'; }
+  if (!dishesToExport.length) { alert('Нет рецептов'); return; }
+  const usedProductIds = new Set();
+  for (const d of dishesToExport) for (const i of d.ingredients) usedProductIds.add(i.productId);
+  const productsToExport = state.products.filter(p => usedProductIds.has(p.id));
+  const data = { exportType: 'recipes', version: 1, exportedAt: new Date().toISOString(), sourceName, dishes: dishesToExport, products: productsToExport, dishCategories: state.dishCategories };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  const safeName = sourceName.replace(/[^a-zA-Zа-яА-Я0-9]/g, '_');
+  a.download = `recipes_${safeName}_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  alert(`✅ Экспортировано рецептов: ${dishesToExport.length}`);
+}
+
+function importRecipes(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.exportType !== 'recipes' || !Array.isArray(data.dishes)) { alert('Неверный формат'); return; }
+      const set = getActiveSet(); if (!set) { alert('Нет активного набора'); return; }
+      if (data.dishCategories) {
+        for (const c of data.dishCategories) if (!state.dishCategories.includes(c)) state.dishCategories.push(c);
+      }
+      const importedProducts = data.products || [];
+      const idMap = new Map();
+      let addedProducts = 0, usedExisting = 0;
+      for (const imp of importedProducts) {
+        const existing = state.products.find(p => p.name.toLowerCase().trim() === imp.name.toLowerCase().trim());
+        if (existing) { idMap.set(imp.id, existing.id); usedExisting++; }
+        else { const newId = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); idMap.set(imp.id, newId); state.products.push({ ...imp, id: newId }); addedProducts++; }
+      }
+      let addedDishes = 0, renamedDishes = 0;
+      for (const impDish of data.dishes) {
+        const newDish = JSON.parse(JSON.stringify(impDish));
+        delete newDish._sourceSetName;
+        newDish.id = 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        newDish.ingredients = newDish.ingredients.map(ing => { const newPid = idMap.get(ing.productId); return { ...ing, productId: newPid || ing.productId }; }).filter(ing => ing.productId);
+        if (newDish.limitServings === undefined) newDish.limitServings = false;
+        if (newDish.servingsMultiplicity === undefined) newDish.servingsMultiplicity = 1;
+        if (newDish.category && !state.dishCategories.includes(newDish.category)) state.dishCategories.push(newDish.category);
+        for (const ing of newDish.ingredients) if (ing.group === undefined) ing.group = '';
+        let finalName = newDish.name; let counter = 1;
+        while (set.dishes.some(d => d.name.toLowerCase() === finalName.toLowerCase())) { counter++; finalName = `${newDish.name} (копия${counter > 2 ? ' ' + (counter-1) : ''})`; }
+        if (finalName !== newDish.name) renamedDishes++;
+        newDish.name = finalName;
+        set.dishes.push(newDish); addedDishes++;
+      }
+      saveState(); render();
+      alert(`✅ Импорт завершён!\n\nДобавлено рецептов: ${addedDishes}${renamedDishes ? `\n(переименовано: ${renamedDishes})` : ''}\nНовых продуктов: ${addedProducts}\nИспользовано существующих: ${usedExisting}`);
+    } catch (err) { alert('Ошибка импорта: ' + err.message); }
+  };
+  reader.readAsText(file);
+}
+
+function copyDishesFromSet(sourceSetId) {
+  const source = state.menuSets.find(s => s.id === sourceSetId);
+  const target = getActiveSet();
+  if (!source || !target) return;
+  if (source.id === target.id) { alert('Это тот же набор'); return; }
+  if (!source.dishes.length) { alert('В исходном наборе нет рецептов'); return; }
+  if (!confirm(`Скопировать ${source.dishes.length} рецептов из «${source.name}» в «${target.name}»?`)) return;
+  let added = 0, renamed = 0;
+  for (const impDish of source.dishes) {
+    const newDish = JSON.parse(JSON.stringify(impDish));
+    newDish.id = 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    let finalName = newDish.name; let counter = 1;
+    while (target.dishes.some(d => d.name.toLowerCase() === finalName.toLowerCase())) { counter++; finalName = `${newDish.name} (копия${counter > 2 ? ' ' + (counter-1) : ''})`; }
+    if (finalName !== newDish.name) renamed++;
+    newDish.name = finalName;
+    target.dishes.push(newDish); added++;
+  }
+  saveState(); render();
+  alert(`✅ Скопировано рецептов: ${added}${renamed ? `\n(переименовано: ${renamed})` : ''}`);
+}
+
+function downloadPublishedHtml() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const start = '// ===DATA_START==='; const end = '// ===DATA_END===';
+  const startIdx = html.indexOf(start); const endIdx = html.indexOf(end);
+  if (startIdx === -1 || endIdx === -1) { alert('Ошибка: маркеры не найдены.'); return; }
+  const before = html.substring(0, startIdx + start.length);
+  const after = html.substring(endIdx);
+  const newData = `
+const DEFAULT_PRODUCT_CATEGORIES = ${JSON.stringify(state.productCategories, null, 2)};
+const DEFAULT_DISH_CATEGORIES = ${JSON.stringify(state.dishCategories, null, 2)};
+const DEFAULT_PRODUCTS = ${JSON.stringify(state.products, null, 2)};
+const DEFAULT_MENU_SETS = ${JSON.stringify(state.menuSets, null, 2)};
+const DEFAULT_ACTIVE_SET_ID = ${JSON.stringify(state.activeMenuSetId)};
+`;
+  const newHtml = before + newData + after;
+  const blob = new Blob([newHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'index.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  alert('✅ Файл index.html скачан! Загрузите его на Яндекс Облако.');
+}
+
+function bindAdminEvents() {
+  document.querySelectorAll('[data-admin-tab]').forEach(b => b.addEventListener('click', () => { window._adminTab = b.dataset.adminTab; render(); }));
+
+  // === Управление категориями ===
+  const addCatBtn = document.getElementById('addCategoryBtn');
+  if (addCatBtn) addCatBtn.addEventListener('click', () => {
+    const name = prompt('Название новой категории:', '');
+    if (!name || !name.trim()) return;
+    const trimmed = name.trim();
+    if (state.dishCategories.includes(trimmed)) { alert('Такая категория уже есть'); return; }
+    state.dishCategories.push(trimmed);
+    saveState(); render();
+  });
+  document.querySelectorAll('.cat-action').forEach(btn => btn.addEventListener('click', () => {
+    const action = btn.dataset.action;
+    const cat = btn.dataset.cat;
+    const idx = state.dishCategories.indexOf(cat);
+    if (idx === -1) return;
+    if (action === 'up') {
+      if (idx === 0) return;
+      [state.dishCategories[idx-1], state.dishCategories[idx]] = [state.dishCategories[idx], state.dishCategories[idx-1]];
+      saveState(); render();
+    } else if (action === 'down') {
+      if (idx === state.dishCategories.length - 1) return;
+      [state.dishCategories[idx+1], state.dishCategories[idx]] = [state.dishCategories[idx], state.dishCategories[idx+1]];
+      saveState(); render();
+    } else if (action === 'rename') {
+      const newName = prompt('Новое название категории:', cat);
+      if (!newName || !newName.trim() || newName.trim() === cat) return;
+      const trimmed = newName.trim();
+      if (state.dishCategories.includes(trimmed)) { alert('Такая категория уже есть'); return; }
+      state.dishCategories[idx] = trimmed;
+      for (const set of state.menuSets) for (const d of set.dishes) if (d.category === cat) d.category = trimmed;
+      saveState(); render();
+      alert(`✅ Категория переименована в «${trimmed}». Все рецепты обновлены.`);
+    } else if (action === 'delete') {
+      let dishCount = 0;
+      for (const set of state.menuSets) for (const d of set.dishes) if (d.category === cat) dishCount++;
+      if (dishCount > 0) {
+        alert(`В категории «${cat}» ${dishCount} рецептов. Сначала переместите их в другую категорию или удалите.`);
+        return;
+      }
+      if (!confirm(`Удалить категорию «${cat}»?`)) return;
+      state.dishCategories = state.dishCategories.filter(c => c !== cat);
+      saveState(); render();
+    }
+  }));
+
+  const addSet = document.getElementById('addSetBtn');
+  if (addSet) addSet.addEventListener('click', () => {
+    const n = prompt('Название набора:', 'Новый набор'); if (!n) return;
+    const ns = { id: 'set_' + Date.now(), name: n, dishes: [] };
+    state.menuSets.push(ns); if (!state.activeMenuSetId) state.activeMenuSetId = ns.id;
+    saveState(); render();
+  });
+  document.querySelectorAll('.make-active').forEach(b => b.addEventListener('click', () => { state.activeMenuSetId = b.dataset.setId; saveState(); render(); }));
+  document.querySelectorAll('.rename-set').forEach(b => b.addEventListener('click', () => {
+    const s = state.menuSets.find(x => x.id === b.dataset.setId); if (!s) return;
+    const n = prompt('Новое название:', s.name); if (n) { s.name = n; saveState(); render(); }
+  }));
+  document.querySelectorAll('.delete-set').forEach(b => b.addEventListener('click', () => {
+    if (state.menuSets.length <= 1) { alert('Нельзя удалить единственный набор'); return; }
+    if (confirm('Удалить набор?')) {
+      state.menuSets = state.menuSets.filter(x => x.id !== b.dataset.setId);
+      if (state.activeMenuSetId === b.dataset.setId) state.activeMenuSetId = (state.menuSets[0] && state.menuSets[0].id) || null;
+      saveState(); render();
+    }
+  }));
+  const addD = document.getElementById('addDishBtn');
+  if (addD) addD.addEventListener('click', () => openDishEditModal());
+  document.querySelectorAll('.edit-dish').forEach(b => b.addEventListener('click', () => openDishEditModal(b.dataset.dishId)));
+  document.querySelectorAll('.delete-dish').forEach(b => b.addEventListener('click', () => {
+    const s = getActiveSet(); if (!s) return;
+    if (confirm('Удалить рецепт?')) {
+      s.dishes = s.dishes.filter(x => x.id !== b.dataset.dishId);
+      if (state.selections[s.id]) delete state.selections[s.id][b.dataset.dishId];
+      saveState(); render();
+    }
+  }));
+  const copySelect = document.getElementById('copyFromSetSelect');
+  if (copySelect) copySelect.addEventListener('change', () => { const v = copySelect.value; if (v) { copyDishesFromSet(v); copySelect.value = ''; } });
+  const addP = document.getElementById('addProductBtn');
+  if (addP) addP.addEventListener('click', () => openProductEditModal());
+  document.querySelectorAll('.edit-product').forEach(b => b.addEventListener('click', () => openProductEditModal(b.dataset.productId)));
+  document.querySelectorAll('.delete-product').forEach(b => b.addEventListener('click', () => {
+    if (confirm('Удалить продукт?')) {
+      const pid = b.dataset.productId;
+      state.products = state.products.filter(p => p.id !== pid);
+      for (const s of state.menuSets) for (const d of s.dishes) d.ingredients = d.ingredients.filter(i => i.productId !== pid);
+      saveState(); render();
+    }
+  }));
+  const dl = document.getElementById('downloadHtmlBtn'); if (dl) dl.addEventListener('click', downloadPublishedHtml);
+  const expCur = document.getElementById('exportCurrentRecipesBtn'); if (expCur) expCur.addEventListener('click', () => exportRecipes('current'));
+  const expAll = document.getElementById('exportAllRecipesBtn'); if (expAll) expAll.addEventListener('click', () => exportRecipes('all'));
+  const impRec = document.getElementById('importRecipesInput');
+  if (impRec) impRec.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; importRecipes(f); e.target.value = ''; });
+  const exp = document.getElementById('exportBtn');
+  if (exp) exp.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `menu_backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
+    URL.revokeObjectURL(url);
+  });
+  const imp = document.getElementById('importInput');
+  if (imp) imp.addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const d = JSON.parse(ev.target.result);
+        if (d.menuSets && d.products) {
+          state = d;
+          if (!state.productCategories) state.productCategories = DEFAULT_PRODUCT_CATEGORIES.slice();
+          if (!state.dishCategories) state.dishCategories = DEFAULT_DISH_CATEGORIES.slice();
+          if (!state.dishCategories.includes('Гарниры')) {
+            const hi = state.dishCategories.indexOf('Горячее');
+            if (hi !== -1) state.dishCategories.splice(hi + 1, 0, 'Гарниры'); else state.dishCategories.push('Гарниры');
+          }
+          for (const p of state.products) {
+            if (p.soldAsWhole === undefined) p.soldAsWhole = false;
+            if (p.packAmount === undefined) p.packAmount = 0;
+            if (p.packPrice === undefined) p.packPrice = 0;
+          }
+          if (state.productCategories) {
+            state.productCategories = state.productCategories.map(c => c === 'Молочные' ? 'Молочные продукты' : c);
+            state.productCategories = [...new Set(state.productCategories)];
+          }
+          for (const p of state.products) if (p.category === 'Молочные') p.category = 'Молочные продукты';
+          for (const set of state.menuSets) for (const d of set.dishes) {
+            if (d.limitServings === undefined) d.limitServings = false;
+            if (d.servingsMultiplicity === undefined) d.servingsMultiplicity = 1;
+            if (d.whenToCook === undefined) d.whenToCook = null;
+            if (d.ingredients) for (const ing of d.ingredients) if (ing.group === undefined) ing.group = '';
+          }
+          saveState(); render(); alert('Полный бэкап загружен');
+        } else alert('Это не полный бэкап.');
+      } catch (err) { alert('Ошибка: ' + err.message); }
+    };
+    r.readAsText(f); e.target.value = '';
+  });
+  const rst = document.getElementById('resetAllBtn');
+  if (rst) rst.addEventListener('click', () => {
+    if (confirm('Сбросить ВСЁ?')) { localStorage.removeItem('holidayMenuPlanner'); initDefaultState(); render(); }
+  });
+}
+
+function openDishEditModal(dishId) {
+  const set = getActiveSet(); if (!set) return;
+  const isNew = !dishId;
+  const d = isNew ? {
+    id: 'd_' + Date.now(), name: '', category: state.dishCategories[0] || 'Прочее',
+    photoUrl: '', servings: 4, ingredients: [], recipe: '', whenToCook: null,
+    limitServings: false, servingsMultiplicity: 1,
+    kbzhu: { calories: 0, protein: 0, fat: 0, carbs: 0 }, autoKbzhu: true
+  } : JSON.parse(JSON.stringify(set.dishes.find(x => x.id === dishId)));
+  if (!d) return;
+  for (const ing of d.ingredients) if (ing.group === undefined) ing.group = '';
+
+  const datalistId = 'productDatalist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  const catOptions = getAllDishCategories().map(c => `<option value="${escapeHtml(c)}" ${d.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+  const m = document.createElement('div'); m.className = 'modal-overlay';
+  m.innerHTML = `<div class="modal-content admin-modal"><button class="modal-close">&times;</button><h2>${isNew ? '🎁 Новый рецепт' : '✏️ Редактировать рецепт'}</h2><form id="dishForm"><label>Название</label><input type="text" id="dishName" value="${escapeHtml(d.name)}" required><label>Категория</label><select id="dishCategory">${catOptions}</select><label>Когда готовить</label><select id="dishWhenToCook"><option value="" ${!d.whenToCook ? 'selected' : ''}>— не указано —</option><option value="eve" ${d.whenToCook === 'eve' ? 'selected' : ''}>🌙 Накануне</option><option value="day" ${d.whenToCook === 'day' ? 'selected' : ''}>🕐 В день праздника</option></select><label>Фото (URL)</label><input type="text" id="dishPhoto" value="${escapeHtml(d.photoUrl)}" placeholder="https://..."><label>Базовое количество порций</label><input type="number" id="dishServings" value="${d.servings}" min="1"><div class="limit-box"><label style="margin-top:0;"><input type="checkbox" id="dishLimitServings" ${d.limitServings ? 'checked' : ''}> Ограничить количество порций</label><p>Если включено — только кратные шагу ниже.</p><div id="limitFields" style="${d.limitServings ? '' : 'display:none;'}"><label>Кратность порций</label><input type="number" id="dishMultiplicity" value="${d.servingsMultiplicity || 1}" min="1"><div class="form-hint" id="multPreview">Шаг = база ÷ кратность.</div></div></div><label>Ингредиенты</label><div class="form-hint">💡 Создавайте группы (например, «Тесто», «Начинка»).</div><datalist id="${datalistId}"></datalist><div id="ingredientsList"></div><button type="button" class="btn small" id="addGroupBtn" style="margin-top:8px;">➕ Добавить группу</button><label>Рецепт</label><div class="form-hint">💡 Разметка: <b>**жирный**</b>, <i>*курсив*</i>, <b>## Заголовок</b></div><textarea id="dishRecipe" rows="8">${escapeHtml(d.recipe)}</textarea><label><input type="checkbox" id="dishAutoKbzhu" ${d.autoKbzhu ? 'checked' : ''}> Рассчитывать КБЖУ автоматически</label><div id="manualKbzhu" style="${d.autoKbzhu ? 'display:none' : ''}"><div class="kbzhu-inputs"><input type="number" id="kbzhuCal" placeholder="ккал" value="${(d.kbzhu && d.kbzhu.calories) || ''}" step="0.1"><input type="number" id="kbzhuProt" placeholder="белки" value="${(d.kbzhu && d.kbzhu.protein) || ''}" step="0.1"><input type="number" id="kbzhuFat" placeholder="жиры" value="${(d.kbzhu && d.kbzhu.fat) || ''}" step="0.1"><input type="number" id="kbzhuCarb" placeholder="углеводы" value="${(d.kbzhu && d.kbzhu.carbs) || ''}" step="0.1"></div></div><div class="modal-actions"><button type="submit" class="btn">Сохранить</button><button type="button" class="btn secondary modal-cancel">Отмена</button></div></form></div>`;
+  document.getElementById('modalRoot').appendChild(m);
+  const datalist = m.querySelector('#' + datalistId);
+  const sortedProducts = [...state.products].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  datalist.innerHTML = sortedProducts.map(p => `<option value="${escapeHtml(p.name)}" data-id="${p.id}"></option>`).join('');
+
+  const list = m.querySelector('#ingredientsList');
+  let ings = d.ingredients.map(i => ({ ...i }));
+  let groupOrder = [];
+  for (const ing of ings) {
+    const g = (ing.group || '').trim();
+    if (g && !groupOrder.includes(g)) groupOrder.push(g);
+  }
+  const limitCb = m.querySelector('#dishLimitServings');
+  const limitFields = m.querySelector('#limitFields');
+  const multInput = m.querySelector('#dishMultiplicity');
+  const multPreview = m.querySelector('#multPreview');
+  const servingsInput = m.querySelector('#dishServings');
+  limitCb.addEventListener('change', () => { limitFields.style.display = limitCb.checked ? '' : 'none'; updateMultPreview(); });
+  function updateMultPreview() {
+    if (!limitCb.checked) { multPreview.textContent = 'Шаг: 1'; multPreview.style.color = '#8B7B5E'; return; }
+    const base = parseInt(servingsInput.value) || 1;
+    const mult = parseInt(multInput.value) || 1;
+    if (mult < 1) { multPreview.textContent = '⚠️ Кратность ≥ 1'; multPreview.style.color = '#C41E3A'; return; }
+    if (mult > base) { multPreview.textContent = `⚠️ Кратность не больше ${base}`; multPreview.style.color = '#C41E3A'; return; }
+    if (base % mult !== 0) { multPreview.textContent = `⚠️ ${base} не делится на ${mult}`; multPreview.style.color = '#C41E3A'; return; }
+    multPreview.textContent = `✅ Шаг = ${base / mult}.`; multPreview.style.color = '#1B6B4C';
+  }
+  servingsInput.addEventListener('input', updateMultPreview);
+  multInput.addEventListener('input', updateMultPreview);
+  updateMultPreview();
+
+  function findProductByName(name) { if (!name) return null; const q = name.trim().toLowerCase(); return state.products.find(p => p.name.trim().toLowerCase() === q) || null; }
+
+  function renderRow(ing, i) {
+    const p = ing.productId ? getProduct(ing.productId) : null;
+    return `<div class="ing-block" data-idx="${i}"><div class="ingredient-row"><input type="text" list="${datalistId}" class="ing-product-name" data-i="${i}" value="${p ? escapeHtml(p.name) : ''}" placeholder="Продукт" autocomplete="off"><input type="hidden" class="ing-product-id" data-i="${i}" value="${ing.productId || ''}"><input type="number" class="ing-amount" data-i="${i}" value="${ing.amount || ''}" step="0.1" min="0" placeholder="Кол-во"><select class="ing-unit" data-i="${i}">${['г','кг','мл','л','шт','ч.л.','ст.л.','стакан'].map(u => `<option value="${u}" ${ing.unit === u ? 'selected' : ''}>${u}</option>`).join('')}</select><button type="button" class="btn small danger remove-ing" data-i="${i}">✖</button></div><div class="converter-preview" data-i="${i}"></div></div>`;
+  }
+
+  function updatePreviewRow(i) {
+    const row = list.querySelector(`.ing-block[data-idx="${i}"]`);
+    if (!row) return;
+    const nameInput = row.querySelector(`.ing-product-name[data-i="${i}"]`);
+    const hidden = row.querySelector(`.ing-product-id[data-i="${i}"]`);
+    const amtInput = row.querySelector(`.ing-amount[data-i="${i}"]`);
+    const unitSel = row.querySelector(`.ing-unit[data-i="${i}"]`);
+    const preview = row.querySelector(`.converter-preview[data-i="${i}"]`);
+    if (!nameInput || !hidden || !amtInput || !unitSel || !preview) return;
+    const typedName = nameInput.value.trim();
+    if (typedName) {
+      const found = findProductByName(typedName);
+      if (found) { hidden.value = found.id; ings[i].productId = found.id; nameInput.style.borderColor = ''; }
+      else { hidden.value = ''; ings[i].productId = ''; nameInput.style.borderColor = '#C41E3A'; }
+    } else { hidden.value = ''; ings[i].productId = ''; nameInput.style.borderColor = ''; }
+    const p = getProduct(hidden.value); const amt = parseFloat(amtInput.value) || 0; const u = unitSel.value;
+    ings[i].amount = amt; ings[i].unit = u;
+    if (!p) { preview.className = 'converter-preview error'; preview.textContent = typedName ? '❓ Продукт не найден.' : ''; return; }
+    if (amt <= 0) { preview.className = 'converter-preview'; preview.textContent = ''; return; }
+    const base = convertToBase(p, amt, u); const cost = base * getPricePerBase(p);
+    preview.className = 'converter-preview';
+    preview.innerHTML = `📊 ${base.toFixed(2)} ${getBaseUnit(p)} | 💰 ≈ ${cost.toFixed(2)} ₽`;
+  }
+
+  function renderIngsEditor() {
+    list.innerHTML = '';
+    const ungroupedIdxs = ings.map((x, i) => ({ x, i })).filter(o => !(o.x.group || '').trim()).map(o => o.i);
+    const ungroupedBlock = document.createElement('div');
+    ungroupedBlock.className = 'ing-group-edit ing-group-ungrouped';
+    let ungroupedHtml = `<div class="ing-group-edit-title"><span class="title-text">Без группы</span></div><div class="ing-group-edit-items">`;
+    if (!ungroupedIdxs.length) ungroupedHtml += `<div class="ing-group-edit-empty">Нет ингредиентов</div>`;
+    for (const i of ungroupedIdxs) ungroupedHtml += renderRow(ings[i], i);
+    ungroupedHtml += `</div><button type="button" class="btn small add-ing-to-group" data-group="" style="margin-top:6px;">➕ Добавить ингредиент</button>`;
+    ungroupedBlock.innerHTML = ungroupedHtml;
+    list.appendChild(ungroupedBlock);
+    for (const gname of groupOrder) {
+      const idxs = ings.map((x, i) => ({ x, i })).filter(o => (o.x.group || '').trim() === gname).map(o => o.i);
+      const block = document.createElement('div');
+      block.className = 'ing-group-edit';
+      let html = `<div class="ing-group-edit-title"><input type="text" class="group-name-input" value="${escapeHtml(gname)}" data-old="${escapeHtml(gname)}" placeholder="Название группы"><button type="button" class="btn small danger remove-group" data-group="${escapeHtml(gname)}">🗑</button></div><div class="ing-group-edit-items">`;
+      if (!idxs.length) html += `<div class="ing-group-edit-empty">Нет ингредиентов</div>`;
+      for (const i of idxs) html += renderRow(ings[i], i);
+      html += `</div><button type="button" class="btn small add-ing-to-group" data-group="${escapeHtml(gname)}" style="margin-top:6px;">➕ Добавить ингредиент</button>`;
+      block.innerHTML = html;
+      list.appendChild(block);
+    }
+    bindIngEvents();
+  }
+
+  function bindIngEvents() {
+    list.querySelectorAll('.ing-product-name').forEach(inp => {
+      inp.addEventListener('input', e => updatePreviewRow(+e.target.dataset.i));
+      inp.addEventListener('change', e => updatePreviewRow(+e.target.dataset.i));
+    });
+    list.querySelectorAll('.ing-amount').forEach(inp => inp.addEventListener('input', e => updatePreviewRow(+e.target.dataset.i)));
+    list.querySelectorAll('.ing-unit').forEach(sel => sel.addEventListener('change', e => updatePreviewRow(+e.target.dataset.i)));
+    list.querySelectorAll('.remove-ing').forEach(btn => btn.addEventListener('click', e => { ings.splice(+e.target.dataset.i, 1); renderIngsEditor(); }));
+    list.querySelectorAll('.add-ing-to-group').forEach(btn => btn.addEventListener('click', e => {
+      const gname = e.target.dataset.group || '';
+      ings.push({ productId: '', amount: 0, unit: 'г', group: gname });
+      renderIngsEditor();
+      const lastBlock = list.querySelectorAll('.ing-block');
+      if (lastBlock.length) { const inp = lastBlock[lastBlock.length - 1].querySelector('.ing-product-name'); if (inp) inp.focus(); }
+    }));
+    list.querySelectorAll('.group-name-input').forEach(inp => {
+      inp.addEventListener('input', e => {
+        const oldName = e.target.dataset.old;
+        const newName = e.target.value.trim();
+        for (const ing of ings) if ((ing.group || '').trim() === oldName) ing.group = newName;
+        const pos = groupOrder.indexOf(oldName);
+        if (pos !== -1) groupOrder[pos] = newName;
+        groupOrder = groupOrder.filter(g => g.trim());
+        e.target.dataset.old = newName;
+      });
+      inp.addEventListener('blur', () => { renderIngsEditor(); });
+    });
+    list.querySelectorAll('.remove-group').forEach(btn => btn.addEventListener('click', e => {
+      const gname = e.target.dataset.group;
+      if (!confirm(`Удалить группу «${gname}»?`)) return;
+      for (const ing of ings) if ((ing.group || '').trim() === gname) ing.group = '';
+      groupOrder = groupOrder.filter(g => g !== gname);
+      renderIngsEditor();
+    }));
+    for (let i = 0; i < ings.length; i++) updatePreviewRow(i);
+  }
+  renderIngsEditor();
+
+  m.querySelector('#addGroupBtn').addEventListener('click', () => {
+    const name = prompt('Название группы:', '');
+    if (!name || !name.trim()) return;
+    const trimmed = name.trim();
+    if (groupOrder.includes(trimmed)) { alert('Такая группа уже есть'); return; }
+    groupOrder.push(trimmed);
+    renderIngsEditor();
+  });
+
+  m.querySelector('#dishAutoKbzhu').addEventListener('change', e => { m.querySelector('#manualKbzhu').style.display = e.target.checked ? 'none' : ''; });
+  m.querySelector('.modal-cancel').addEventListener('click', () => m.remove());
+  m.querySelector('.modal-close').addEventListener('click', () => m.remove());
+  m.querySelector('#dishForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = m.querySelector('#dishName').value.trim();
+    if (!name) { alert('Введите название'); return; }
+    const base = parseInt(servingsInput.value) || 1;
+    const limit = limitCb.checked;
+    const mult = parseInt(multInput.value) || 1;
+    if (limit) {
+      if (mult < 1) { alert('Кратность ≥ 1'); return; }
+      if (mult > base) { alert(`Кратность ≤ ${base}`); return; }
+      if (base % mult !== 0) { alert(`${base} не делится на ${mult}`); return; }
+    }
+    const missing = [];
+    list.querySelectorAll('.ing-product-name').forEach(inp => { const i = +inp.dataset.i; const typed = inp.value.trim(); const amt = parseFloat(list.querySelector(`.ing-amount[data-i="${i}"]`).value) || 0; if (typed && amt > 0 && !ings[i].productId) missing.push(typed); });
+    if (missing.length) { alert('Не найдены:\n— ' + missing.join('\n— ')); return; }
+    const auto = m.querySelector('#dishAutoKbzhu').checked;
+    const newD = {
+      id: d.id, name, category: m.querySelector('#dishCategory').value,
+      whenToCook: m.querySelector('#dishWhenToCook').value || null,
+      photoUrl: m.querySelector('#dishPhoto').value.trim(),
+      servings: base, limitServings: limit,
+      servingsMultiplicity: limit ? mult : 1,
+      recipe: m.querySelector('#dishRecipe').value,
+      ingredients: ings.filter(i => i.productId && i.amount > 0).map(i => ({ ...i, group: (i.group || '').trim() })),
+      autoKbzhu: auto,
+      kbzhu: auto ? null : {
+        calories: parseFloat(m.querySelector('#kbzhuCal').value) || 0,
+        protein: parseFloat(m.querySelector('#kbzhuProt').value) || 0,
+        fat: parseFloat(m.querySelector('#kbzhuFat').value) || 0,
+        carbs: parseFloat(m.querySelector('#kbzhuCarb').value) || 0
+      }
+    };
+    if (isNew) set.dishes.push(newD);
+    else { const i = set.dishes.findIndex(x => x.id === d.id); if (i !== -1) set.dishes[i] = newD; }
+    saveState(); m.remove(); render();
+  });
+}
+
+function openProductEditModal(pid) {
+  const isNew = !pid;
+  const p = isNew ? {
+    id: 'p_' + Date.now(), name: '', category: DEFAULT_PRODUCT_CATEGORIES[0],
+    unit: 'г', price: 0, kbzhu: { calories: 0, protein: 0, fat: 0, carbs: 0 }, density: 1, avgWeightPerPiece: 0,
+    soldAsWhole: false, packAmount: 0, packPrice: 0
+  } : JSON.parse(JSON.stringify(state.products.find(x => x.id === pid)));
+  if (!p) return;
+  const m = document.createElement('div'); m.className = 'modal-overlay';
+  m.innerHTML = `<div class="modal-content admin-modal"><button class="modal-close">&times;</button><h2>${isNew ? '🎁 Новый продукт' : '✏️ Редактировать продукт'}</h2><form id="productForm"><label>Название</label><input type="text" id="prodName" value="${escapeHtml(p.name)}" required><label>Категория</label><select id="prodCategory">${state.productCategories.map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select><label>Единица измерения</label><select id="prodUnit">${['г','кг','мл','л','шт'].map(u => `<option value="${u}" ${p.unit === u ? 'selected' : ''}>${u}</option>`).join('')}</select><label>Цена за единицу (₽) — если не упаковками</label><input type="number" id="prodPrice" value="${p.price}" step="0.01" min="0"><div class="pack-box"><label style="margin-top:0;"><input type="checkbox" id="prodSoldAsWhole" ${p.soldAsWhole ? 'checked' : ''}> 📦 Продаётся только целыми упаковками</label><p>Например, пачка масла 180 г.</p><div id="packFields" style="${p.soldAsWhole ? '' : 'display:none;'}"><label>Сколько в упаковке</label><input type="number" id="prodPackAmount" value="${p.packAmount || 0}" step="0.01" min="0"><label>Цена за упаковку (₽)</label><input type="number" id="prodPackPrice" value="${p.packPrice || 0}" step="0.01" min="0"></div></div><label>КБЖУ на 100 г</label><div class="kbzhu-inputs"><input type="number" id="prodCal" placeholder="ккал" value="${(p.kbzhu && p.kbzhu.calories) || ''}" step="0.1"><input type="number" id="prodProt" placeholder="белки" value="${(p.kbzhu && p.kbzhu.protein) || ''}" step="0.1"><input type="number" id="prodFat" placeholder="жиры" value="${(p.kbzhu && p.kbzhu.fat) || ''}" step="0.1"><input type="number" id="prodCarb" placeholder="углеводы" value="${(p.kbzhu && p.kbzhu.carbs) || ''}" step="0.1"></div><label>Плотность (г/мл)</label><input type="number" id="prodDensity" value="${p.density}" step="0.01" min="0.01"><label>Средний вес 1 шт (г)</label><input type="number" id="prodAvgWeight" value="${p.avgWeightPerPiece}" step="1" min="0"><div class="modal-actions"><button type="submit" class="btn">Сохранить</button><button type="button" class="btn secondary modal-cancel">Отмена</button></div></form></div>`;
+  document.getElementById('modalRoot').appendChild(m);
+  const soldCb = m.querySelector('#prodSoldAsWhole'); const packFields = m.querySelector('#packFields');
+  soldCb.addEventListener('change', () => { packFields.style.display = soldCb.checked ? '' : 'none'; });
+  m.querySelector('.modal-cancel').addEventListener('click', () => m.remove());
+  m.querySelector('.modal-close').addEventListener('click', () => m.remove());
+  m.querySelector('#productForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = m.querySelector('#prodName').value.trim();
+    if (!name) { alert('Введите название'); return; }
+    const sold = soldCb.checked;
+    const packAmount = parseFloat(m.querySelector('#prodPackAmount').value) || 0;
+    const packPrice = parseFloat(m.querySelector('#prodPackPrice').value) || 0;
+    if (sold && (packAmount <= 0 || packPrice <= 0)) { alert('Укажите размер и цену упаковки'); return; }
+    const np = {
+      id: p.id, name,
+      category: m.querySelector('#prodCategory').value,
+      unit: m.querySelector('#prodUnit').value,
+      price: parseFloat(m.querySelector('#prodPrice').value) || 0,
+      kbzhu: {
+        calories: parseFloat(m.querySelector('#prodCal').value) || 0,
+        protein: parseFloat(m.querySelector('#prodProt').value) || 0,
+        fat: parseFloat(m.querySelector('#prodFat').value) || 0,
+        carbs: parseFloat(m.querySelector('#prodCarb').value) || 0
+      },
+      density: parseFloat(m.querySelector('#prodDensity').value) || 1,
+      avgWeightPerPiece: parseFloat(m.querySelector('#prodAvgWeight').value) || 0,
+      soldAsWhole: sold,
+      packAmount: sold ? packAmount : 0,
+      packPrice: sold ? packPrice : 0
+    };
+    if (isNew) state.products.push(np);
+    else { const i = state.products.findIndex(x => x.id === p.id); if (i !== -1) state.products[i] = np; }
+    saveState(); m.remove(); render();
+  });
+}
+
+try {
+  loadState();
+  render();
+} catch (e) {
+  var bm = document.getElementById('bootMsg');
+  if (bm) bm.textContent = 'Не удалось открыть меню: ' + (e && e.message ? e.message : e);
+  if (window.console && console.error) console.error(e);
+}
+</script>
+</body></html>
